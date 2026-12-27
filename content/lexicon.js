@@ -51,6 +51,9 @@ stacja|station|f
 auto|car|n
 wielki|big, great|a
 swój|one's own (my, your, his, her)|a
+dawać|to give|v
+pomagać|to help|v
+kupić|to buy (once)|v
 `;
 const small = `
 ja|I|[pronoun], subject

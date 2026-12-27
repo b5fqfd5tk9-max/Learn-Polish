@@ -4,7 +4,7 @@ const NAME = fs.readFileSync(path.join(ROOT, 'js/name.js'), 'utf8').match(/APP_N
 const face = (f, range) => `@font-face{font-family:J;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'css/fonts', f)).toString('base64')})${range}}`;
 const fonts = face('josefin-700.woff2', '') + face('josefin-700-ext.woff2', ';unicode-range:U+0100-02AF');
 const word = NAME.split(' ')[0], esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const svg = k => `<svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block"><rect width="100" height="100" fill="#f6b13c"/><g transform="translate(50 50) scale(${k}) translate(-50 -51)"><path d="M26 14 H74 A14 14 0 0 1 88 28 V60 A14 14 0 0 1 74 74 H48 L30 90 V74 H26 A14 14 0 0 1 12 60 V28 A14 14 0 0 1 26 14Z" fill="#5b2160"/><text x="50" y="44" text-anchor="middle" font-family="J" font-size="40" fill="#fff">${esc(word)}</text></g></svg>`;
+const svg = k => `<svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block"><rect width="100" height="100" fill="#ffffff"/><g transform="translate(50 50) scale(${k}) translate(-50 -51)"><path d="M26 14 H74 A14 14 0 0 1 88 28 V60 A14 14 0 0 1 74 74 H48 L30 90 V74 H26 A14 14 0 0 1 12 60 V28 A14 14 0 0 1 26 14Z" fill="#b3132b"/><text x="50" y="44" text-anchor="middle" font-family="J" font-size="40" fill="#fff">${esc(word)}</text></g></svg>`;
 (async () => {
   const b = await chromium.launch();
   for (const [n, s, k] of [['icon-180', 180, 1], ['icon-192', 192, 1], ['icon-512', 512, 1], ['icon-maskable', 512, .78]]) {   // the last keeps clear of round masks

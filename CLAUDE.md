@@ -11,6 +11,8 @@ A static web app: no build step, no dependencies. The only request to another si
 - `js/course.js` the stages, topics and steps. `js/store.js` progress, the review schedule and merging. `js/app.js` sessions and pages. `sw.js` the offline copy.
 - `js/forms.js`: `Forms` (what a form is, and the form a question needs) and `Me` (masculine and feminine forms).
 - `js/why.js` what a wrong answer was, `js/allow.js` fuller answers that are also right, `js/heard.js` dictated answers, `js/explain.js` word by word explanations.
+- `js/words.js` click any word: its meaning, its form here and a table, and the grammar pages (`#/grammar/<id>`) written in `content/terms.js`. `Explain.detail(row)` says what a form is and why; `[term]` in what it returns becomes a link, and every term needs a page (the content test checks). `js/words.js` is the same file in both apps: change both together.
+- `js/pictures.js` the photographs and paintings, with their credits and where each is used.
 - `shared/link.js`, `shared/remind.js`: the same files in all the owner's learning apps. Never change them here. `js/sync.js` keeps `polish-progress.json` in the owner's private repository. The access key must never be put in the progress, a backup, a message or this repository.
 - `shared/remind.js` is not loaded yet: morning reminders also need a change in the Italian app, which needs the owner's permission.
 
@@ -30,7 +32,8 @@ A static web app: no build step, no dependencies. The only request to another si
 None yet: Polish is read by the device's voice. `content/audio.js` is empty and `js/speech.js` uses a recording as soon as there is one. Before making any, let the owner choose the voices and tell them how many characters it needs.
 
 ## Look
-Plum and amber: an old town by a river, at night in the dark theme. All colours are variables in `css/theme.css`; the pictures are drawn in `js/scene.js`.
+Red and white, with real pictures of Poland (`img/`, all public domain or CC0 or credited in Settings: read the licence on the picture's own page before adding one). All colours are variables in `css/theme.css`. Red is the brand colour, so a wrong answer is amber. Rounded cards and progress rings stay. From 62rem wide the text is small and formal (84% of the usual size, Gill Sans headings) and, with a mouse only, buttons are smaller; phones and tablets keep the large targets.
+Words cannot be looked up while a question is open: that would give the answer away.
 
 ## Tests
 - `node tests/check.js content`, `walk`, `layout` (side by side; a folder as the last argument collects screenshots).

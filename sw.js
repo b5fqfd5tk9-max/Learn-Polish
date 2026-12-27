@@ -1,5 +1,5 @@
 /* Offline copy of the app. Change VERSION with every release, or phones will keep the old files. */
-const VERSION = 'polish-1';
+const VERSION = 'polish-2';
 const FILES = [
   "./",
   "css/theme.css",
@@ -13,7 +13,13 @@ const FILES = [
   "icons/icon-180.png",
   "js/theme.js",
   "js/name.js",
-  "js/scene.js",
+  "js/pictures.js",
+  "img/warsaw.jpg",
+  "img/krakow.jpg",
+  "img/tatra.jpg",
+  "img/gdansk.jpg",
+  "img/copernicus.jpg",
+  "img/summer.jpg",
   "js/engine.js",
   "content/vocab.js",
   "content/lexicon.js",
@@ -31,11 +37,13 @@ const FILES = [
   "content/stories.js",
   "content/audio.js",
   "js/course.js",
+  "content/terms.js",
   "shared/link.js",
   "js/sync.js",
   "js/speech.js",
   "js/why.js",
   "js/explain.js",
+  "js/words.js",
   "js/allow.js",
   "js/heard.js",
   "js/comp.js",

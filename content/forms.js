@@ -284,6 +284,9 @@ stacja|f|stacja stacji stacji stację stacją stacji stacje stacji/stacyj stacjo
 auto|n|auto auta autu auto autem aucie auta aut autom auta autami autach
 wielki|a|wielki wielka wielkie wielkiego wielkiemu wielkim wielkiej wielką wielką wielcy wielkie wielkich wielkim wielkimi
 swój|a|swój swa/swoja swe/swoje swego/swojego swemu/swojemu swoim/swym swej/swojej swoją/swą swoją/swą swoi swe/swoje swoich/swych swoim/swym swoimi/swymi
+dawać|v|daję dajesz daje dajemy dajecie dają
+pomagać|v|pomagam pomagasz pomaga pomagamy pomagacie pomagają
+kupić|v|kupię kupisz kupi kupimy kupicie kupią
 ten|a|ten ta to tego temu tym tej tę tą ci te tych tym tymi
 mój|a|mój moja moje mojego mojemu moim mojej moją moją moi moje moich moim moimi
 twój|a|twój twoja twoje twojego twojemu twoim twojej twoją twoją twoi twoje twoich twoim twoimi
