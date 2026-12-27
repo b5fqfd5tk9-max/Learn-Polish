@@ -35,6 +35,8 @@ None yet: Polish is read by the device's voice. `content/audio.js` is empty and 
 Red and white, with real pictures of Poland (`img/`, all public domain or CC0 or credited in Settings: read the licence on the picture's own page before adding one). All colours are variables in `css/theme.css`. Red is the brand colour, so a wrong answer is amber. Rounded cards and progress rings stay. From 62rem wide the text is small and formal (84% of the usual size, Gill Sans headings) and, with a mouse only, buttons are smaller; phones and tablets keep the large targets.
 Words cannot be looked up while a question is open: that would give the answer away.
 
+On a computer Today has a second row (`sentenceOfDay`, `courseCard`, `lookAgain`) and a note about the day's picture (`note` in `PICTURES`: only facts checked against a source); a phone shows neither. `lookAgain` leaves out words that are due, so that it never gives an answer away. From 110rem wide the pages are wider and the text stays small.
+
 ## Tests
 - `node tests/check.js content`, `walk`, `layout` (side by side; a folder as the last argument collects screenshots).
 - `node tests/check.js words F`, then `python3 tools/forms.py check F`: only single letters, endings and Latin words should be unknown.

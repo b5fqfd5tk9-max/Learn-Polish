@@ -107,6 +107,12 @@ let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m);
     await q.evaluate(() => PolishApp.run(PolishApp.storyScreens(STORIES[0], 'close'))); await q.locator('#session .w', { hasText: 'kaw' }).first().click(); await q.locator('#word .tlink', { hasText: 'accusative' }).first().click(); ok(await q.locator('#over h1').innerText() === 'Accusative' && await q.locator('#session').isVisible(), 'during practice the page opens over the session'); await q.locator('#over .tback').click(); ok(await q.locator('#over').isHidden() && await q.locator('#word').isVisible(), 'and goes back to the word');
     await q.locator('#word .x').click(); await q.locator('#session .foot .btn').click(); await q.locator('#session .w').first().click(); ok(await q.locator('#word').isHidden(), 'no word can be looked up while a question is open'); await q.context().close();
   }
+  if (doing('layout')) for (const w of [390, 1366, 2036]) {   // the second row of Today: shown on a computer only, and never a word that is asked today
+    const q = await open({ viewport: { width: w, height: 1003 } }); const E = await q.evaluate(() => { const E = PolishApp.vocab().ENTRIES.slice(0, 30), t = Store.today(); E.forEach((e, i) => Store.setCard(e.key, i % 3, i % 2 ? 0 : 3)); dispatchEvent(new Event('hashchange')); return E.filter((e, i) => i % 2).map(e => e.it || e.pl); }); await q.waitForTimeout(80);
+    const row = q.locator('#main .card.wide'), n = await row.evaluateAll(l => l.filter(x => x.offsetWidth).length); ok(n === (w < 992 ? 0 : 3), 'second row of Today at ' + w + ': ' + n);
+    if (n) { const l = await q.locator('.again .words').allInnerTexts(); ok(l.length > 3 && !l.some(x => E.includes(x)), 'words to look at again leave out what is due: ' + l.join(', ')); ok(await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'nothing runs off the side at ' + w); }
+    await q.context().close();
+  }
   if (doing('layout')) {
     const pages = ['today', 'learn', 'learn/acc', 'step/acc.a', 'step/ins.c', 'notes/sounds', 'notes/byc', 'notes/gender', 'notes/present', 'notes/acc', 'notes/ins', 'tables/present', 'talk', 'talk/cafe', 'story/list', 'words', 'words/0', 'progress', 'settings', 'grammar/acc', 'grammar/pronoun'];
     for (const [n, o, dark] of [['320', { viewport: { width: 320, height: 640 } }], ['390', { viewport: { width: 390, height: 844 } }, true], ['desk', { viewport: { width: 1280, height: 860 }, hasTouch: false }]]) {
