@@ -1,0 +1,38 @@
+# The Polish app (working name: Tak)
+
+Built from Sì, the owner's Italian app, but separate from it: never change that app from here. To rename: `node tools/name.js "New name"`. The storage keys (`polish-...`), cache names and the `PolishApp` test object do not depend on the name.
+
+A static web app: no build step, no dependencies. The only request to another site is `shared/link.js`, once the owner has linked a device. Plain scripts, loaded in order by `index.html`.
+
+## Files
+- `content/topics/*.js`: one grammar topic each, as plain data: notes (`sections`), `latin`, `lines` (question rows), `more`, `tables`, `models` (8), `reading`, `writing`, `understand`. The format is explained at the top of `js/engine.js`. In notes `*word*` is Polish.
+- `content/vocab.js` the word list; `content/lexicon.js` further words, small words and phrases that the explanations need; `content/forms.js` every form of every word, written by `tools/forms.py`, never by hand. After adding a word to either list, run it again.
+- `content/situations.js` conversations, `content/comprehension.js` their questions, `content/stories.js` longer texts.
+- `js/course.js` the stages, topics and steps. `js/store.js` progress, the review schedule and merging. `js/app.js` sessions and pages. `sw.js` the offline copy.
+- `js/forms.js`: `Forms` (what a form is, and the form a question needs) and `Me` (masculine and feminine forms).
+- `js/why.js` what a wrong answer was, `js/allow.js` fuller answers that are also right, `js/heard.js` dictated answers, `js/explain.js` word by word explanations.
+- `shared/link.js`, `shared/remind.js`: the same files in all the owner's learning apps. Never change them here. `js/sync.js` keeps `polish-progress.json` in the owner's private repository. The access key must never be put in the progress, a backup, a message or this repository.
+- `shared/remind.js` is not loaded yet: morning reminders also need a change in the Italian app, which needs the owner's permission.
+
+## Rules
+- Saved progress uses question ids. Rows are numbered (`m0`, `u:0`, phrases, writing, comprehension), so add new rows at the END of a list and never reorder.
+- Card keys: `v:` word, `g:` grammar step, `e:` missed question, `w:` writing sentence, `p:` phrase, `d:` dictation, `c:` comprehension.
+- `<a|b>` in Polish text is a man's form, then a woman's. The owner chooses in the app; never assume. With "both", the two take turns by day and either is accepted.
+- No accepted answer may be marked wrong. `Why.sentence` is `sure` only for an error whatever was meant; anything arguable (a genitive, word order, another person) is left to the learner.
+- An answer without its Polish marks gets a second try, unless it is a word of its own (kawa for kawą is a wrong case).
+- Every Polish sentence and rule must be correct. Check forms against SGJP and flag anything doubtful to the owner. Do not invent facts or sources.
+- With every release, change `VERSION` in `sw.js`, and add any new file to `FILES` there and to `index.html`.
+- British English; no em or en dashes, no emojis; no contractions in English glosses. Gill Sans for text, Josefin Sans for headings.
+- Works at 320 px, 390 px and on a desktop, by keyboard, in light and dark. Touch targets of about 44 px. `--term` at least 4.5:1 on every answer box.
+- The repository is public: no personal details, and no address of the owner's private projects.
+
+## Recordings
+None yet: Polish is read by the device's voice. `content/audio.js` is empty and `js/speech.js` uses a recording as soon as there is one. Before making any, let the owner choose the voices and tell them how many characters it needs.
+
+## Look
+Plum and amber: an old town by a river, at night in the dark theme. All colours are variables in `css/theme.css`; the pictures are drawn in `js/scene.js`.
+
+## Tests
+- `node tests/check.js content`, `walk`, `layout` (side by side; a folder as the last argument collects screenshots).
+- `node tests/check.js words F`, then `python3 tools/forms.py check F`: only single letters, endings and Latin words should be unknown.
+- `node tests/pace.js` after changing waits or sizes.

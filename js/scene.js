@@ -14,7 +14,7 @@ const PIC = (() => {
   const fir = (x, y, k) => `<path fill="var(--fir)" d="M${x} ${y - 62 * k}l${13 * k} ${24 * k}h-${6 * k}l${11 * k} ${20 * k}h-${7 * k}l${10 * k} ${18 * k}h-${42 * k}l${10 * k} -${18 * k}h-${7 * k}l${11 * k} -${20 * k}h-${6 * k}z"/>`;
   return {
     town: SCENE.replace('0 0 600 340', '300 70 270 200'),
-    river: SCENE.replace('0 0 600 340', '40 90 240 190'),
+    river: SCENE.replace('0 0 600 340', '50 60 300 240'),
     // a table with coffee and a slice of cheesecake
     cafe: b(`<path fill="var(--h1)" d="M0 0h300v150H0z"/><path fill="var(--sail)" d="M22 0h44v58H22zM118 0h44v58h-44zM214 0h44v58h-44z"/><path fill="var(--roof)" d="M66 0h52v58H66zM162 0h52v58h-52zM258 0h42v58h-42zM0 0h22v58H0z"/><path fill="var(--sea3)" d="M0 150h300v70H0z"/><path fill="var(--h2)" d="M112 104h84c0 34-16 54-42 54s-42-20-42-54z"/><path d="M194 112c26-4 28 30-6 28" fill="none" stroke="var(--h2)" stroke-width="8"/><ellipse cx="154" cy="106" rx="36" ry="6" fill="#6b3a22"/><ellipse cx="154" cy="164" rx="70" ry="9" fill="var(--sail)"/><path fill="var(--sun)" d="M232 160l54-16v22h-54z"/><path fill="#6b3a22" d="M232 160l54-16v-5l-54 15z"/>`),
     // the Tatra mountains
