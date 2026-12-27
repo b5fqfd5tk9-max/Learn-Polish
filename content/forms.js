@@ -280,6 +280,10 @@ toaleta|f|toaleta toalety toalecie toaletę toaletą toalecie toalety toalet toa
 klient|m1|klient klienta klientowi klienta klientem kliencie klienci klientów klientom klientów klientami klientach
 Wisła|f|Wisła Wisły Wiśle Wisłę Wisłą Wiśle Wisły Wiseł Wisłom Wisły Wisłami Wisłach
 Burek|m2|Burek Burka Burkowi Burka Burkiem Burku Burki Burków Burkom Burki Burkami Burkach
+stacja|f|stacja stacji stacji stację stacją stacji stacje stacji/stacyj stacjom stacje stacjami stacjach
+auto|n|auto auta autu auto autem aucie auta aut autom auta autami autach
+wielki|a|wielki wielka wielkie wielkiego wielkiemu wielkim wielkiej wielką wielką wielcy wielkie wielkich wielkim wielkimi
+swój|a|swój swa/swoja swe/swoje swego/swojego swemu/swojemu swoim/swym swej/swojej swoją/swą swoją/swą swoi swe/swoje swoich/swych swoim/swym swoimi/swymi
 ten|a|ten ta to tego temu tym tej tę tą ci te tych tym tymi
 mój|a|mój moja moje mojego mojemu moim mojej moją moją moi moje moich moim moimi
 twój|a|twój twoja twoje twojego twojemu twoim twojej twoją twoją twoi twoje twoich twoim twoimi

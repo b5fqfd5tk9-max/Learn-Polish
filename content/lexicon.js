@@ -47,6 +47,10 @@ toaleta|toilet|f
 klient|customer|m1
 Wisła|Vistula|f
 Burek|Burek (a dog's name)|m2
+stacja|station|f
+auto|car|n
+wielki|big, great|a
+swój|one's own (my, your, his, her)|a
 `;
 const small = `
 ja|I|[pronoun], subject
@@ -135,6 +139,11 @@ bo|because|[conjunction]
 że|that|[conjunction]
 nie|no; not|
 tak|yes|
+tu|here|[adverb]
+wolno|slowly|[adverb]
+super|great|informal
+Aniu|Ania (calling her)|[vocative] of {Ania}
+państwa|your (formal, to several people)|[genitive] of {państwo}: does not change with the noun
 proszę|please; here you are|from {prosić}, to ask
 poproszę|please may I have|from {poprosić}, to ask, with the [accusative]
 `;
@@ -157,6 +166,7 @@ masz na imię|you are called (first name)|literally: you have for a name
 proszę bardzo|here you are; you are welcome|a set phrase
 co podać|what can I get you?|a set question from a waiter
 coś jeszcze|anything else?|a set question
+co słychać|how are things?|a set question to a friend
 na przykład|for example|a set phrase
 do parku|to the park|{do} and the [genitive]
 z domu|from home|{z} and the [genitive]

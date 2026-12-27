@@ -96,11 +96,13 @@ const QE = (function () {
     host.append(bar, msg, body); draw();
   }
 
+  /* A gap filled in, with a capital where a sentence begins. */
+  const whole = (line, a) => { const s = line.replace('___', a); return /[.?!]$/.test(s) ? s[0].toUpperCase() + s.slice(1) : s; };
   /* The questions of a topic. */
   function bank(def) {
     const byId = {}, items = [], put = i => { if (byId[i.id]) throw new Error('two questions with the id ' + i.id); byId[i.id] = i; items.push(i); };
     (def.lines || []).forEach((r, n) => {
-      const answers = r[5].split('/'), wrong = r[6].split('|').filter(x => x && !answers.includes(x)), base = { lvl: r[1], grp: r[0], gloss: r[4], explain: r[7], say: r[2].replace('___', answers[0]) };
+      const answers = r[5].split('/'), wrong = r[6].split('|').filter(x => x && !answers.includes(x)), base = { lvl: r[1], grp: r[0], gloss: r[4], explain: r[7], say: whole(r[2], answers[0]) };
       put(Object.assign({ id: 'm' + n, type: 'mk', prompt: r[2] + (r[3] ? '  ' + r[3] : ''), answers, wrong }, base));
       put(Object.assign({ id: 'c' + n, type: 'id', prompt: r[2] + (r[3] ? '  ' + r[3] : ''), answers: [answers[0]], choices: [answers[0]].concat(wrong.slice(0, 3)) }, base));
     });

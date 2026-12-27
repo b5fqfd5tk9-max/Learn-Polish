@@ -50,7 +50,7 @@ TOPICS.sounds = {
     ['di', 'c', 'p___epraszam', '', 'excuse me: after p it sounds like sz', 'rz', 'sz|ż|r', 'The spelling after p is rz, though the sound is sz.'],
     ['di', 'c', 'pro___ę', '', 'please: the sound is a hard "sh"', 'sz', 'sh|ś|rz', 'Sz is a hard "sh".'],
     ['di', 'e', 'mę___yzna', '', 'man: the sound is a hard "ch"', 'żcz', 'szcz|cz|rzcz', 'Mężczyzna comes from mąż, so ż is kept before cz.'],
-    ['di', 'e', 'lekar___', '', 'doctor: at the end of the word it sounds like sz', 'rz', 'sz|ż|r', 'Rz loses its voice at the end of a word, but the spelling stays: lekarz, lekarza.'],
+    ['di', 'e', 'leka___', '', 'doctor: at the end of the word it sounds like sz', 'rz', 'sz|ż|r', 'Rz loses its voice at the end of a word, but the spelling stays: lekarz, lekarza.'],
     ['so', 'c', 'cze___ć', '', 'hi: a very soft "sh"', 'ś', 'sz|s|si', 'Before a consonant the soft s is written ś.'],
     ['so', 'c', 'cześ___', '', 'hi: a very soft "ch"', 'ć', 'cz|c|ci', 'At the end of a word the soft c is written ć.'],
     ['so', 'c', 'dzie___', '', 'day: it ends like the "ny" in "canyon"', 'ń', 'n|ni|ny', 'At the end of a word the soft n is written ń.'],

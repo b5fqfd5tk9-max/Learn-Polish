@@ -1,22 +1,25 @@
-/* Riviera theme: sea blue, lemon and white, with a night version. Colours, fonts and the shared parts. */
+/* Plum, amber and white, with a night version. Colours, fonts and the shared parts. */
 @font-face { font-family:'Josefin Sans'; src:url(fonts/josefin-600.woff2) format('woff2'); font-weight:500 600; font-display:swap; }
 @font-face { font-family:'Josefin Sans'; src:url(fonts/josefin-700.woff2) format('woff2'); font-weight:700; font-display:swap; }
+/* The Polish letters (all but ó, which the files above have) */
+@font-face { font-family:'Josefin Sans'; src:url(fonts/josefin-600-ext.woff2) format('woff2'); font-weight:500 600; font-display:swap; unicode-range:U+0100-02AF; }
+@font-face { font-family:'Josefin Sans'; src:url(fonts/josefin-700-ext.woff2) format('woff2'); font-weight:700; font-display:swap; unicode-range:U+0100-02AF; }
 :root { color-scheme:light;
-  --bg:#ffffff; --card:#ffffff; --ink:#0c2a43; --soft:#48617a; --rule:#c6dcea; --edge:#7391a8;
-  --hero:#0b4f8a; --hero-ink:#ffffff; --hero-soft:#d6eaf8; --nav:#0b4f8a; --nav-ink:#ffffff; --nav-soft:#cfe6f7;
-  --sun:#ffd02e; --onsun:#0c2a43;
-  --acc:#0b4f8a; --acc-d:#0b4f8a; --onacc:#ffffff; --acc-tint:#e0f2fb; --term:#0b4f8a;
+  --bg:#ffffff; --card:#ffffff; --ink:#2a1230; --soft:#6a5370; --rule:#e6d6e8; --edge:#937a99;
+  --hero:#5b2160; --hero-ink:#ffffff; --hero-soft:#f0dcf1; --nav:#5b2160; --nav-ink:#ffffff; --nav-soft:#ecd7ee;
+  --sun:#f6b13c; --onsun:#2a1230;
+  --acc:#6f2a74; --acc-d:#6f2a74; --onacc:#ffffff; --acc-tint:#f7ebf8; --term:#6f2a74;
   --good:#1f6b3a; --good-bg:#e1f3e2; --bad:#a32a1a; --bad-bg:#fde8e3; --field:#ffffff;
-  --sky:#8fd3f0; --disc:#ffd02e; --far:#4f9fcb; --hill:#2f7a63; --hill2:#3f9674; --h1:#ffb59b; --h2:#ffffff; --h3:#ffd97a; --h4:#f2806a; --roof:#c9503c; --win:#0b4f8a; --sea1:#0b6fb0; --sea2:#0b5c9b; --sea3:#0b4f8a; --sail:#ffffff; --stars:0; --shadow:0 1px 2px rgba(12,42,67,.06), 0 8px 24px rgba(12,42,67,.08);
+  --sky:#fde3c8; --disc:#f6b13c; --far:#dcaebf; --hill:#4f7a5c; --hill2:#7fa27a; --fir:#2f5a45; --brick:#b4583f; --h1:#f2b680; --h2:#fff6ea; --h3:#e58a76; --h4:#f7d47e; --h5:#8fb8a8; --roof:#a8383a; --roof2:#7c2b4a; --door:#4a1d4f; --quay:#b99bb0; --win:#5b2160; --sea1:#83508f; --sea2:#6f3a7b; --sea3:#5b2160; --sail:#ffffff; --stars:0; --shadow:0 1px 2px rgba(42,18,48,.06), 0 8px 24px rgba(42,18,48,.08);
   --body:'Gill Sans','Gill Sans MT','Gill Sans Nova',Calibri,'Segoe UI',sans-serif;
   --serif:'Josefin Sans',Futura,'Century Gothic',sans-serif;
   --radius:20px; --radius-s:12px; }
 :root[data-theme="dark"] { color-scheme:dark;
-  --bg:#071a2b; --card:#0e2740; --ink:#eaf4fb; --soft:#a6c0d5; --rule:#254765; --edge:#5f86a6;
-  --hero:#0a3157; --hero-ink:#ffffff; --hero-soft:#c3dcef; --nav:#0a2238; --nav-ink:#eaf4fb; --nav-soft:#a6c0d5;
-  --acc:#7cc4f0; --acc-d:#93d0f5; --onacc:#071a2b; --acc-tint:#123553; --term:#7cc4f0;
-  --good:#b5e6bf; --good-bg:#143a28; --bad:#ffc4b8; --bad-bg:#46201c; --field:#0a1f33;
-  --sky:#0d2b4c; --disc:#fff0b8; --far:#17406a; --hill:#123f3f; --hill2:#185250; --h1:#8f5f5c; --h2:#7f93a8; --h3:#8f7a4c; --h4:#84474a; --roof:#5f2f30; --win:#ffd65c; --sea1:#0d3d68; --sea2:#0b3660; --sea3:#0a3157; --sail:#dbe9f5; --stars:1; --shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.28); }
+  --bg:#1c1022; --card:#2a1a32; --ink:#f8eefa; --soft:#c9b2ce; --rule:#4a3354; --edge:#8d7196;
+  --hero:#43194a; --hero-ink:#ffffff; --hero-soft:#ecd7ee; --nav:#2b1433; --nav-ink:#f8eefa; --nav-soft:#c9b2ce;
+  --acc:#e0a5e6; --acc-d:#e8b6ed; --onacc:#1c1022; --acc-tint:#3b2445; --term:#e8b6ed;
+  --good:#b5e6bf; --good-bg:#143a28; --bad:#ffc4b8; --bad-bg:#46201c; --field:#20132a;
+  --sky:#2b1a45; --disc:#fff0c8; --far:#4a2f63; --hill:#1f3f3a; --hill2:#2c5148; --fir:#17332f; --brick:#6b3440; --h1:#8a5a58; --h2:#8d8298; --h3:#7e4552; --h4:#8a7450; --h5:#4f6a72; --roof:#5c2536; --roof2:#48203e; --door:#1c1022; --quay:#4d3a58; --win:#ffcf66; --sea1:#4a2560; --sea2:#451f55; --sea3:#43194a; --sail:#eadff0; --stars:1; --shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.28); }
 * { box-sizing:border-box; min-width:0; }
 html { -webkit-text-size-adjust:100%; }
 body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.5; overflow-x:clip; }
@@ -53,7 +56,7 @@ label.row { display:flex; gap:.6rem; align-items:center; min-height:44px; } labe
 .tabbar button[aria-current="page"] { color:var(--sun); font-weight:600; }
 .scene { background:var(--sky); position:relative; } .scene .sea { background:var(--hero); color:var(--hero-ink); padding:1.1rem 1.25rem 1.4rem; display:flex; flex-direction:column; gap:.7rem; }
 .scene svg { display:block; width:100%; height:13rem; } .scene h1 { font-family:var(--serif); font-weight:700; font-size:2.5rem; line-height:1.05; margin:0; } .scene p { margin:0; font-size:1.06rem; }
-.scene .acts { margin:.2rem 0 0; } .scene .btn.ghost { border-color:currentColor; } .scene .go { flex:1 1 auto; min-height:54px; font-size:1.12rem; } .scene .gear { position:absolute; top:calc(.5rem + env(safe-area-inset-top)); right:.6rem; background:#0b4f8a; color:#fff; border-radius:50%; }
+.scene .acts { margin:.2rem 0 0; } .scene .btn.ghost { border-color:currentColor; } .scene .go { flex:1 1 auto; min-height:54px; font-size:1.12rem; } .scene .gear { position:absolute; top:calc(.5rem + env(safe-area-inset-top)); right:.6rem; background:var(--hero); color:#fff; border-radius:50%; }
 .nhead { display:flex; justify-content:space-between; align-items:baseline; gap:.6rem; flex-wrap:wrap; }
 .stats { list-style:none; margin:.6rem 0 0; padding:0; } .stats li { display:flex; justify-content:space-between; gap:1rem; padding:.5rem 0; border-top:1px solid var(--rule); } .stats span:last-child { color:var(--soft); } .stats .ok { color:var(--good) !important; }
 .card.col { display:flex; flex-direction:column; } .card.col > .acts { margin-top:auto; padding-top:.9rem; }
@@ -86,7 +89,7 @@ label.row { display:flex; gap:.6rem; align-items:center; min-height:44px; } labe
 }
 .lbody .acts { margin-bottom:.9rem; }
 
-/* ---------- picture cards, rings and finishing touches, shared with the Greek review app ---------- */
+/* ---------- picture cards, rings and finishing touches ---------- */
 .card, .lbody { box-shadow:var(--shadow); } .mono { font-size:.92rem !important; font-variant-numeric:tabular-nums; }
 body:not([data-page="today"]):not(.insession)::before { content:''; position:fixed; z-index:4; left:0; right:0; top:0; height:calc(env(safe-area-inset-top) + 1.4rem); pointer-events:none; background:linear-gradient(var(--bg) 35%, transparent); }
 .cpic { position:absolute; top:0; right:0; bottom:0; width:42%; overflow:hidden; border-radius:0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0; -webkit-mask-image:linear-gradient(to right, transparent, #000 45%); mask-image:linear-gradient(to right, transparent, #000 45%); } .cpic svg { display:block; width:100%; height:100%; }
@@ -100,8 +103,7 @@ body:not([data-page="today"]):not(.insession)::before { content:''; position:fix
 .note { display:block; font-size:.92rem; margin:.1rem 0; }
 @media (max-width:30rem) { .csum .ctx { max-width:none; padding-top:8.2rem; } .csum .cpic { left:0; bottom:auto; width:100%; height:9.2rem; border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; -webkit-mask-image:linear-gradient(#000 60%, transparent); mask-image:linear-gradient(#000 60%, transparent); } }
 
-/* Today: a photograph of Portofino, dimmed in the dark theme */
-.scene .day { display:block; width:100%; height:13rem; object-fit:cover; object-position:50% 45%; -webkit-mask-image:linear-gradient(#000 78%, transparent); mask-image:linear-gradient(#000 78%, transparent); } .scene { background:var(--hero); }
-[data-theme="dark"] .scene .day { filter:brightness(.58) saturate(.8); }
+/* Today: the drawn old town, fading into the panel below it */
+.scene .day { height:13rem; overflow:hidden; -webkit-mask-image:linear-gradient(#000 84%, transparent); mask-image:linear-gradient(#000 84%, transparent); } .scene .day svg { height:100%; } .scene { background:var(--hero); }
 .fld { display:block; margin:.8rem 0; } .fld span { display:block; margin-bottom:.3rem; font-weight:600; }
 .wl span.chip { display:inline-flex; align-items:center; justify-content:center; align-self:center; justify-self:end; min-width:0; min-height:0; padding:.15rem .7rem; font-size:.9rem; cursor:default; } .wl span.chip.new { background:none; border-color:transparent; color:var(--soft); }
