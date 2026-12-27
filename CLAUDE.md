@@ -36,7 +36,7 @@ Red and white, with real pictures of Poland (`img/`, all public domain or CC0 or
 Words cannot be looked up while a question is open: that would give the answer away.
 
 The name of the app (`nameplate` in `js/app.js`) is a banner in Josefin Sans over a line in the colours of the flag: across the top of the menu on a computer, in the corner of the picture on Today on a phone. The two apps share the design, to show that they belong together: change both.
-On a computer Today has a second row (`sentenceOfDay`, `courseCard`, `lookAgain`) and a note about the day's picture (`note` in `PICTURES`: only facts checked against a source); a phone shows neither. `lookAgain` leaves out words that are due, so that it never gives an answer away. From 110rem wide the pages are wider and the text stays small.
+On a computer Today has a second row (`sentenceOfDay`, `courseCard`, `lookAgain`) and a note about the day's picture (`note` in `PICTURES`: only facts checked against a source); a phone shows neither. `lookAgain` leaves out words that are due, so that it never gives an answer away. From 110rem wide the pages are wider and the text stays small. Every other page fills the window too: a picture card at the top (`topCard`), then columns (`.cols`); a layout test checks this. A grammar page takes further examples from the course (`examples` in `js/words.js`).
 
 ## Tests
 - `node tests/check.js content`, `walk`, `layout` (side by side; a folder as the last argument collects screenshots).

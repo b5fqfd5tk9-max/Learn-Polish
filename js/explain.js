@@ -16,15 +16,17 @@ const Explain = (function () {
   function best(l, pref) { for (const c of pref) { const k = l.filter(r => r.c === c); if (k.length) { const s = k.filter(r => r.n === 's'); return s.length ? s : k; } } return l; }
   const nounRow = (it, r) => ({ it, lem: r.w, en: mean(r.w), gr: '[noun], ' + (r.g === 'p' ? 'plural only' : F.three(r.g)) + ', [' + CASE[r.c] + ']' + (r.n === 'p' && r.g !== 'p' ? ' plural' : '') + (norm(r.w) !== norm(it) ? ' of {' + r.w + '}' : ''), k: 'n', r });
   const adjRow = (it, l) => { const r = l[0], g = [...new Set(l.map(x => F.three(x.g)))]; return { it, lem: r.w, en: mean(r.w), gr: (DET[r.w] ? '[agrees like an adjective]' : '[adjective]') + ', ' + (r.n === 'p' ? 'plural' : g.join(' or ')) + ' [' + CASE[r.c] + ']' + (norm(r.w) !== norm(it) ? ' of {' + r.w + '}' : ''), k: 'a', r }; };
+  /* polsk\u0105 is the adjective, Polsk\u0105 the country: a word with a small letter is not a name if it can be anything else. */
+  const reads = t => { const R = F.read(t), z = /^\p{Ll}/u.test(t) ? R.filter(r => !/^\p{Lu}/u.test(r.w)) : R; return z.length ? z : R; };
   function clause(T, out) {
     const d = data(), se = T.some(x => norm(x) === 'si\u0119'); let gov = null, by = '', verb = '', near = false, not = false;   // gov: the cases that a preposition (by) allows, until its noun; verb: the last verb; near: it is in this part of the sentence, since the last "and"; not: it has nie before it
     for (let i = 0; i < T.length; i++) {
       const w = norm(T[i]); let ph = null, n = 4; for (; n > 1 && !ph; n--) if (i + n <= T.length) ph = d.phrases.get(T.slice(i, i + n).map(norm).join(' ')); if (ph) n++;
       if (ph) { out.push({ it: T.slice(i, i + n).join(' '), en: ph[1], gr: ph[2], k: 'x' }); i += n - 1; continue; }
-      const s = d.small.get(w), R = F.read(w), V = R.filter(r => r.k === 'v'), NA = R.filter(r => r.k !== 'v'), next = norm(T[i + 1] || '');
+      const s = d.small.get(w), R = reads(w), V = R.filter(r => r.k === 'v'), NA = R.filter(r => r.k !== 'v'), next = norm(T[i + 1] || '');
       if (/^(i|a|ale|lub|albo|bo|\u017ce)$/.test(w)) near = not = false;
       if (s && s[3]) { gov = s[3].split(' '); by = w; out.push({ it: T[i], en: s[1], gr: s[2], k: 'p' }); continue; }
-      if (w === 'to' && NA.length && (gov || T[0] === 'to' || (verb && verb !== 'by\u0107') || isVerb(T[i + 2] || '')) && F.read(next).some(r => r.k !== 'v' && r.g === 'n' && /nom|acc/.test(r.c)) && !isVerb(next)) { out.push(adjRow(T[i], best(NA.filter(r => r.n === 's'), verb && verb !== 'by\u0107' ? ['acc'] : ['nom']))); continue; }
+      if (w === 'to' && NA.length && (gov || T[0] === 'to' || (verb && verb !== 'by\u0107') || isVerb(T[i + 2] || '')) && reads(next).some(r => r.k !== 'v' && r.g === 'n' && /nom|acc/.test(r.c)) && !isVerb(next)) { out.push(adjRow(T[i], best(NA.filter(r => r.n === 's'), verb && verb !== 'by\u0107' ? ['acc'] : ['nom']))); continue; }
       const asPro = w === 'je' ? (near || isVerb(next)) && !gov : !V.length || !!gov;
       if (s && asPro && !(NA.length && w !== 'to' && !s[2])) { if (/^popro|^prosz/.test(w)) { verb = 'poprosi\u0107'; near = true; } out.push({ it: T[i], en: s[1], gr: s[2] || '', k: 's', by: gov ? by : '' }); if (gov) gov = null; continue; }
       if (V.length && !gov) { if (norm(T[i - 1] || '') === 'nie') not = true;
@@ -32,8 +34,8 @@ const Explain = (function () {
         out.push({ it: T[i], lem: r.w, en: mean(r.w), gr: r.inf ? '[infinitive]' : '[' + p.join('] or [') + '] form of {' + r.w + '}', k: 'v', r }); continue;
       }
       if (NA.length) {   // the adjectives and their noun together
-        let j = i; const all = [NA]; const nounIn = l => l.some(r => r.k === 'n'); while (!nounIn(all[all.length - 1]) && j + 1 < T.length && !isVerb(T[j + 1])) { const x = F.read(T[j + 1]).filter(r => r.k !== 'v'); if (!x.length || d.small.has(norm(T[j + 1]))) break; all.push(x); j++; }
-        if (nounIn(all[all.length - 1]) && T[j + 1] && !isVerb(T[j + 1])) { const x = F.read(T[j + 1]).filter(r => r.k === 'a'), after = T[j + 2] && F.read(T[j + 2]).some(r => r.k === 'n'); if (x.length && !after && x.some(r => all[all.length - 1].some(q => q.c === r.c && q.n === r.n && q.g === r.g)) && !DET[x[0].w]) { all.push(x); j++; } }
+        let j = i; const all = [NA]; const nounIn = l => l.some(r => r.k === 'n'); while (!nounIn(all[all.length - 1]) && j + 1 < T.length && !isVerb(T[j + 1])) { const x = reads(T[j + 1]).filter(r => r.k !== 'v'); if (!x.length || d.small.has(norm(T[j + 1]))) break; all.push(x); j++; }
+        if (nounIn(all[all.length - 1]) && T[j + 1] && !isVerb(T[j + 1])) { const x = reads(T[j + 1]).filter(r => r.k === 'a'), after = T[j + 2] && reads(T[j + 2]).some(r => r.k === 'n'); if (x.length && !after && x.some(r => all[all.length - 1].some(q => q.c === r.c && q.n === r.n && q.g === r.g)) && !DET[x[0].w]) { all.push(x); j++; } }
         const pref = gov ? [...gov] : (verb === 'by\u0107' ? ['nom', 'ins'] : verb && not ? ['gen', 'ins', 'nom', 'acc'] : verb ? ['acc', 'ins', 'nom', 'gen'] : ['nom', 'acc', 'ins']), h = all.findIndex(nounIn), fit = (r, l) => l.some(q => q.c === r.c && q.n === r.n && (q.g === r.g || r.g === 'p' && q.n === 'p'));
         const owner = !gov && out.length && out[out.length - 1].k === 'n' && i && h === 0 && !NA.some(r => r.n === 's' && /nom|acc/.test(r.c)) && NA.some(r => r.c === 'gen'); if (owner) pref.unshift('gen');   // szklanka mleka: a noun that depends on the noun before it
         const head = h >= 0 ? all[h].filter(r => r.k === 'n') : null, agreeing = head && head.filter(r => all.every((l, z) => z === h || fit(r, l))), pick = head ? best(agreeing.length ? agreeing : head, pref)[0] : null;
