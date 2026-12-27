@@ -42,3 +42,6 @@ On a computer Today has a second row (`sentenceOfDay`, `courseCard`, `lookAgain`
 - `node tests/check.js content`, `walk`, `layout` (side by side; a folder as the last argument collects screenshots).
 - `node tests/check.js words F`, then `python3 tools/forms.py check F`: only single letters, endings and Latin words should be unknown.
 - `node tests/pace.js` after changing waits or sizes.
+
+## Pictures
+`js/pictures.js` says where each picture is used: `PAGE_PIC` (the top of Talk, Words, Progress and the grammar pages), `STAGE_PIC`, `TALK_PIC` and `STORY_PIC` (by the id of the conversation or text: a new one needs its own line, and the content test checks). `at` keeps the important part in view in the wide, low card of a computer and in the strip of a phone: look at both. A new picture goes in `img/` (about 960 px wide), `PICTURES` and `FILES` in `sw.js`. Show the owner new pictures before they go live.

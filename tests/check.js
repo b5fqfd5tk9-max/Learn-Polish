@@ -19,6 +19,8 @@ let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'), idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), list = JSON.parse(sw.match(/FILES = (\[[\s\S]*?\])/)[1]);
     ok([...idx.matchAll(/(?:src|href)="([^"]+)"/g)].every(m => list.includes(m[1])), 'every file the page uses is in the offline list');
     ok(list.every(f => f === './' || fs.existsSync(path.join(ROOT, f))), 'every file in the offline list exists');
+    const pics = require('vm').runInNewContext(['content/situations.js', 'content/stories.js', 'js/pictures.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n') + '; ({ all: Object.keys(PICTURES), used: [DAY_PIC, STAGE_PIC.slice(1), COURSE_PIC, Object.values(TOPIC_PIC), Object.values(PAGE_PIC), Object.values(TALK_PIC), Object.values(STORY_PIC)].flat(), none: SITUATIONS.filter(x => !TALK_PIC[x.id]).concat(STORIES.filter(x => !STORY_PIC[x.id])).map(x => x.id) })');
+    ok(pics.all.every(n => list.includes('img/' + n + '.jpg') && pics.used.includes(n)) && pics.used.every(n => pics.all.includes(n)) && !pics.none.length, 'every picture is credited, used and offline, and every conversation and text has one ' + pics.none);
     const name = fs.readFileSync(path.join(ROOT, 'js/name.js'), 'utf8').match(/APP_NAME = '(.*)'/)[1]; ok(idx.includes('<title>' + name + '<') && fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8').includes('"name": "' + name + '"'), 'the name is the same everywhere');
     const bad = await p.evaluate(() => {
       const out = [], X = PolishApp;
