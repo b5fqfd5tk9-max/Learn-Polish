@@ -35,6 +35,7 @@ None yet: Polish is read by the device's voice. `content/audio.js` is empty and 
 Red and white, with real pictures of Poland (`img/`, all public domain or CC0 or credited in Settings: read the licence on the picture's own page before adding one). All colours are variables in `css/theme.css`. Red is the brand colour, so a wrong answer is amber. Rounded cards and progress rings stay. From 62rem wide the text is small and formal (84% of the usual size, Gill Sans headings) and, with a mouse only, buttons are smaller; phones and tablets keep the large targets.
 Words cannot be looked up while a question is open: that would give the answer away.
 
+The name of the app (`nameplate` in `js/app.js`) is a banner in Josefin Sans over a line in the colours of the flag: across the top of the menu on a computer, in the corner of the picture on Today on a phone. The two apps share the design, to show that they belong together: change both.
 On a computer Today has a second row (`sentenceOfDay`, `courseCard`, `lookAgain`) and a note about the day's picture (`note` in `PICTURES`: only facts checked against a source); a phone shows neither. `lookAgain` leaves out words that are due, so that it never gives an answer away. From 110rem wide the pages are wider and the text stays small.
 
 ## Tests

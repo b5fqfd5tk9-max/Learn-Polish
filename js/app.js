@@ -635,6 +635,8 @@ const lookAgain = () => {
   if (E.length > 3) return h('section', { class: 'card col wide' }, h('p', { class: 'lab acc', text: 'Words to look at again' }), h('ul', { class: 'again' }, E.map(e => h('li', {}, marked(e.pl), hear(e.pl)))), h('p', { class: 'meta low', text: 'Try to remember each one, then click it to check.' }));
   return h('section', { class: 'card col wide' }, h('p', { class: 'lab acc', text: 'Grammar to look up' }), h('div', { class: 'chips' }, TERM_GROUPS.slice(0, 2).flatMap(g => g[1]).slice(0, 12).map(id => h('button', { type: 'button', class: 'chip', onclick: () => go('grammar/' + id) }, TERMS[id].name))), h('p', { class: 'meta low', text: 'What each term means, with examples and forms.' }));
 };
+/* The name of the app: across the top of the menu, and on the picture of Today on a phone. The same design in both apps. */
+const nameplate = cls => h('span', { class: 'brand ' + cls, 'aria-hidden': 'true' }, h('span', { class: 'plate' }, h('b', { text: APP_NAME, style: '--n:' + Math.max(3, [...APP_NAME].length) }), h('span', { text: 'Polish' })), h('span', { class: 'stripe' }, h('i'), h('i')));
 const termCard = () => h('section', { class: 'card' }, h('h2', { text: 'Grammar terms' }), h('p', { class: 'meta', text: 'What each word for grammar means, with examples and forms.' }), TERM_GROUPS.map(([t, l]) => [h('h3', { text: t }), h('div', { class: 'chips' }, l.map(id => h('button', { type: 'button', class: 'chip', onclick: () => go('grammar/' + id) }, TERMS[id].name)))]).flat());
 const pages = {
   today() {
@@ -646,7 +648,7 @@ const pages = {
     H.replaceChildren(h('div', { class: 'day' }, photo(dayPic())), h('div', { class: 'sea' }, h('h1', { text: (hr < 18 ? 'Dzień dobry' : 'Dobry wieczór') + '.' }),
       h('p', { text: all ? 'Today is done. Anything more is extra.' : (dueN ? plural(dueN, 'review') + ', then ' : started ? 'Still to come: ' : 'Today: ') + (started ? left.filter(p => !dueN || p[0] !== 'review').map(p => p[1].toLowerCase()).join(', ') || 'you are done' : pc === 2 ? 'a conversation' : 'a grammar step, ' + (pc ? 'a few ' : '') + 'new words and a conversation') + '. About ' + mins + ' minutes.' }),
       h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn go', onclick: startDay }, all ? 'A little more' : started ? 'Carry on' : 'Start practice'), dueN && !all && left.length > 1 ? btn('Only reviews', () => startDay(['review']), 'ghost') : null), PICTURES[dayPic()].note ? h('p', { class: 'pnote wide', text: PICTURES[dayPic()].note }) : null),
-      h('a', { class: 'gear narrow', href: '#/settings', 'aria-label': 'Settings' }, I.gear()));
+      nameplate('narrow'), h('a', { class: 'gear narrow', href: '#/settings', 'aria-label': 'Settings' }, I.gear()));
     if (started ? rested.length : pc) m.append(h('p', { class: 'meta span', text: (rested.length > 2 || (!started && pc === 2) ? 'A catch-up day: many reviews are waiting, so nothing new is added.' : 'Several reviews are waiting, so there is less that is new today.') + ' Every topic is still open in Learn.' }));
     if (!Store.canSave) m.append(h('p', { class: 'verdict bad', text: 'This browser is not letting the app save, so progress will be lost when you close it. Private browsing is the usual cause.' }));
     if (!S().set.me) m.append(h('section', { class: 'card span' }, h('h2', { text: 'When you say "I"' }), h('p', {}, 'Some Polish words show whether a man or a woman is speaking: ', h('i', { lang: 'pl', text: 'jestem zmęczony' }), ' or ', h('i', { lang: 'pl', text: 'jestem zmęczona' }), ', "I am tired". Both are taught. Which would you like to practise? You can change it in Settings.'), h('div', { class: 'acts' }, ME.map(([v, t]) => btn(t, () => { S().set.me = v; Store.save(); toast(t + '. You can change this in Settings.'); render(); }, 'ghost')))));
@@ -835,7 +837,7 @@ function render() {
   let [p, arg] = (location.hash.replace(/^#\/?/, '') || 'today').split('/'); if (!Object.hasOwn(pages, p)) p = 'today';
   const tab = p in OWNER ? OWNER[p] : p;
   $('tabs').replaceChildren(...TABS.map(([id, t]) => h('button', { type: 'button', 'aria-current': id === tab ? 'page' : null, onclick: () => go(id) }, I[id](), t)));
-  $('tabs').prepend(h('span', { class: 'brand wide', 'aria-hidden': 'true', text: APP_NAME }));
+  $('tabs').prepend(nameplate('wide'));
   $('tabs').append(h('button', { type: 'button', class: 'wide', 'aria-current': p === 'settings' ? 'page' : null, onclick: () => go('settings') }, I.gear(), 'Settings'));
   document.body.dataset.page = arg != null && p !== 'today' ? p + '-one' : p;
   Words.close(); view().replaceChildren(); pages[p](arg); document.title = (p === 'today' ? 'Today' : $('head').querySelector('h1').textContent.replace(/\.$/, '')) + ' | ' + APP_NAME;
