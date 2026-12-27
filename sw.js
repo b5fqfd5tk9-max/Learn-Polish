@@ -1,5 +1,5 @@
 /* Offline copy of the app. Change VERSION with every release, or phones will keep the old files. */
-const VERSION = 'polish-5';
+const VERSION = 'polish-6';
 const FILES = [
   "./",
   "css/theme.css",
@@ -18,18 +18,19 @@ const FILES = [
   "img/krakow.jpg",
   "img/tatra.jpg",
   "img/gdansk.jpg",
-  "img/copernicus.jpg",
-  "img/summer.jpg",
   "img/malbork.jpg",
   "img/wroclaw.jpg",
   "img/wawel.jpg",
   "img/torun.jpg",
-  "img/fair.jpg",
   "img/station.jpg",
   "img/pierogi.jpg",
-  "img/garden.jpg",
-  "img/tailor.jpg",
-  "img/giewont.jpg",
+  "img/square.jpg",
+  "img/peak.jpg",
+  "img/poznan.jpg",
+  "img/tower.jpg",
+  "img/oldtown.jpg",
+  "img/townhall.jpg",
+  "img/kazimierz.jpg",
   "js/engine.js",
   "content/vocab.js",
   "content/lexicon.js",
