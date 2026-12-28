@@ -1,5 +1,5 @@
 /* Offline copy of the app. Change VERSION with every release, or phones will keep the old files. */
-const VERSION = 'polish-7';
+const VERSION = 'polish-8';
 const FILES = [
   "./",
   "css/theme.css",
@@ -11,6 +11,7 @@ const FILES = [
   "manifest.webmanifest",
   "icons/icon-192.png",
   "icons/icon-180.png",
+  "icons/icon-180-dark.png",
   "js/theme.js",
   "js/name.js",
   "js/pictures.js",
