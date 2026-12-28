@@ -111,5 +111,6 @@ TOPICS.sounds = {
     ['Why is siostra not written śostra?', 'Before a vowel, a soft consonant is shown by i, not by the mark', ['The s is hard in this word', 'The mark is used only in capitals', 'The i is stressed'], 'Ś, ć, ź, dź, ń stand before consonants and at the end of words; si, ci, zi, dzi, ni stand before vowels.'],
     ['What happens to the b of chleb?', 'It sounds like p, because it is the last sound of the word', ['It is not said at all', 'It sounds like v', 'It is said twice'], 'In the longer form chleba it is an ordinary b again.'],
     ['Which letter is an English w sound?', 'ł', ['w', 'u', 'v'], 'Polish w is the sound of English v.'],
+    ['Which two of these sound exactly the same?', 'rz and ż', ['sz and ś', 'cz and ć', 'c and k'], 'Morze (sea) and może (perhaps) are said in the same way.'],
   ],
 };

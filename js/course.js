@@ -36,6 +36,12 @@ const STEPS = {
     { k: 'b', t: 'With: z', s: [2], f: ['z'] },
     { k: 'c', t: 'By bus, with a pen, in front of', s: [3], f: ['me'] }]
 };
+/* The questions on the rule itself (`understand` in the topic file, by row) that belong to each step: asked when the learner comes back to it. */
+const RULE_QS = {
+  'sounds.a': [0, 4], 'sounds.b': [5], 'sounds.c': [2], 'sounds.d': [1, 3], 'byc.a': [0, 1], 'byc.b': [3, 4], 'byc.c': [2],
+  'gender.a': [0], 'gender.b': [1, 3], 'gender.c': [2, 4], 'present.a': [0, 1, 3], 'present.b': [4], 'present.c': [2], 'present.d': [5],
+  'acc.a': [0, 2], 'acc.b': [1, 3], 'acc.c': [4], 'ins.a': [0, 1, 4], 'ins.b': [3], 'ins.c': [2]
+};
 const TOPIC_ORDER = COURSE.flatMap(l => l.topics);
 const STEP_ORDER = TOPIC_ORDER.flatMap(t => STEPS[t].map(s => t + '.' + s.k));
 const stepOf = key => { const [t, k] = key.split('.'); return STEPS[t].find(s => s.k === k); };

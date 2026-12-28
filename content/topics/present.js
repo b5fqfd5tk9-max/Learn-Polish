@@ -89,6 +89,7 @@
       ['What happens to verbs in -ować?', '-owa- becomes -uj- in the present', ['They take -am', 'They do not change', 'They lose their endings'], 'Pracować, pracuję, pracujesz.'],
       ['"I know Warsaw." Which verb?', 'znać: Znam Warszawę', ['wiedzieć: Wiem Warszawę', 'umieć: Umiem Warszawę', 'mieć: Mam Warszawę'], 'Znać is for people, places and languages; wiedzieć for facts; umieć for skills.'],
       ['Which form goes with państwo?', 'mówią', ['mówicie', 'mówi', 'mówisz'], 'Państwo takes the verb of "they".'],
+      ['You are going by train. Which verb is it?', 'jechać', ['iść', 'wiedzieć', 'mówić'], 'Jechać is to go by vehicle, iść to go on foot.'],
     ],
   };
 })();
