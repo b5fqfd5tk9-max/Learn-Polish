@@ -1,5 +1,5 @@
 /* Offline copy of the app. Change VERSION with every release, or phones will keep the old files. */
-const VERSION = 'polish-12';
+const VERSION = 'polish-13';
 const FILES = [
   "./",
   "css/theme.css",
@@ -61,6 +61,8 @@ const FILES = [
   "js/allow.js",
   "js/heard.js",
   "js/comp.js",
+  "content/letters.js",
+  "js/quick.js",
   "js/app.js"
 ];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));

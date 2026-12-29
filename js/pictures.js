@@ -22,6 +22,6 @@ const PICTURES = {
 const DAY_PIC = ['warsaw', 'gdansk', 'tatra', 'krakow'];   // Today: one a day, in turn
 const TOPIC_PIC = { sounds: 'wroclaw', byc: 'malbork', gender: 'torun', present: 'gdansk', acc: 'kazimierz', ins: 'wawel' };
 const STAGE_PIC = ['', 'wawel'], COURSE_PIC = 'tatra';
-const PAGE_PIC = { talk: 'square', words: 'pierogi', progress: 'peak', grammar: 'poznan' };
+const PAGE_PIC = { talk: 'square', words: 'pierogi', progress: 'peak', grammar: 'poznan', quick: 'townhall' };
 const TALK_PIC = { meet: 'station', cafe: 'pierogi', formal: 'townhall', photo: 'oldtown' };
 const STORY_PIC = { dzien: 'wawel', list: 'tower' };   // conversations and longer texts; without one here they show COURSE_PIC
