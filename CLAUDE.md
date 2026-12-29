@@ -7,6 +7,7 @@ A static web app: no build step, no dependencies. The only request to another si
 ## Files
 - `content/topics/*.js`: one grammar topic each, as plain data: notes (`sections`), `latin`, `lines` (question rows), `more`, `tables`, `models` (8), `reading`, `writing`, `understand`. The format is explained at the top of `js/engine.js`. In notes `*word*` is Polish.
 - `content/vocab.js` the word list; `content/lexicon.js` further words, small words and phrases that the explanations need; `content/forms.js` every form of every word, written by `tools/forms.py`, never by hand. After adding a word to either list, run it again.
+- `content/examples.js` one sentence for each word of the word list, shown when the word is first met. A new word needs one, using only words from the two lists (the content test checks).
 - `content/situations.js` conversations, `content/comprehension.js` their questions, `content/stories.js` longer texts.
 - `js/course.js` the stages, topics and steps. `js/store.js` progress, the review schedule and merging. `js/app.js` sessions and pages. `sw.js` the offline copy.
 - `js/forms.js`: `Forms` (what a form is, and the form a question needs) and `Me` (masculine and feminine forms).
@@ -18,6 +19,7 @@ A static web app: no build step, no dependencies. The only request to another si
 
 ## Rules
 - Saved progress uses question ids. Rows are numbered (`m0`, `u:0`, phrases, writing, comprehension), so add new rows at the END of a list and never reorder.
+- A new word is met before it is asked (`meet`, `wordScreens` in `js/app.js`): sound, meaning and a sentence, in groups of three or four, then the meanings, then typing. Never test a word that has not been shown. One session never makes a word known: reviews on later days do.
 - Card keys: `v:` word, `g:` grammar step, `e:` missed question, `w:` writing sentence, `p:` phrase, `d:` dictation, `c:` comprehension.
 - `<a|b>` in Polish text is a man's form, then a woman's. The owner chooses in the app; never assume. With "both", the two take turns by day and either is accepted.
 - No accepted answer may be marked wrong. `Why.sentence` is `sure` only for an error whatever was meant; anything arguable (a genitive, word order, another person) is left to the learner.
