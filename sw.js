@@ -1,5 +1,5 @@
 /* Offline copy of the app. Change VERSION with every release, or phones will keep the old files. */
-const VERSION = 'polish-10';
+const VERSION = 'polish-11';
 const FILES = [
   "./",
   "css/theme.css",
