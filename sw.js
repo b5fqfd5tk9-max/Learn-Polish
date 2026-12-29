@@ -1,5 +1,5 @@
 /* Offline copy of the app. Change VERSION with every release, or phones will keep the old files. */
-const VERSION = 'polish-9';
+const VERSION = 'polish-10';
 const FILES = [
   "./",
   "css/theme.css",
@@ -34,6 +34,7 @@ const FILES = [
   "img/kazimierz.jpg",
   "js/engine.js",
   "content/vocab.js",
+  "content/examples.js",
   "content/lexicon.js",
   "content/forms.js",
   "js/store.js",
