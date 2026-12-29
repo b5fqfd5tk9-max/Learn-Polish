@@ -31,7 +31,7 @@ A static web app: no build step, no dependencies. The only request to another si
 - The repository is public: no personal details, and no address of the owner's private projects.
 
 ## Recordings
-None yet: Polish is read by the device's voice. `content/audio.js` is empty and `js/speech.js` uses a recording as soon as there is one. Before making any, let the owner choose the voices and tell them how many characters it needs.
+None yet: Polish is read by the device's voice. `content/audio.js` is empty and `js/speech.js` uses a recording as soon as there is one. Before making any, let the owner choose the voices and tell them how many characters it needs. `tools/record.js` is ready: `node tools/record.js list` counts them (19,181 characters on 29 December 2026), and `make` needs the two voice ids in `VOICES`. Lines that differ for a man and a woman, and the learner's own lines (Ty), are made in both voices.
 
 ## Look
 Red and white, with real pictures of Poland (`img/`, all public domain or CC0 or credited in Settings: read the licence on the picture's own page before adding one). All colours are variables in `css/theme.css`. Red is the brand colour, so a wrong answer is amber. Rounded cards and progress rings stay. From 62rem wide the text is small and formal (84% of the usual size, Gill Sans headings) and, with a mouse only, buttons are smaller; phones and tablets keep the large targets.
@@ -57,3 +57,9 @@ An iPhone keeps one icon, the one offered when the app is added, and blackens a 
 
 ## Coming back to a grammar step
 `recallQs` in `js/app.js`: nothing asks the learner to "try to recall" with no answer to give. A step begun earlier opens with three questions from memory: one on the rule itself (`RULE_QS` in `js/course.js`, rows of `understand`; every step needs one, the content test checks) and two that use it. Only if one is missed does a page follow, with those answers beside the rule.
+
+## No listening today
+"No listening today" on Today, "I cannot listen now" beside the play buttons, and Settings: `silent()` in `js/app.js`, kept in `set.silent` (the date, so it ends at midnight, on this device only). Screens marked `ear: true` (dictation, the Listen part of a conversation or text, `ear` questions) are then left out and stay due, never counted as wrong or done, and nothing plays by itself: use `auto`, not `Speech.say`, for anything that plays without a press. `nextTalk` offers a part that needs no listening. Starting a listening exercise on purpose turns listening on again.
+
+## Slow speech
+Apple's voices often ignore a slower rate after the first thing said, so `speak` in `js/speech.js` says slow speech in pieces (`pieces`): word by word for "Slowly", three words at a time for the Slow setting. The pitch of a device voice is never changed (it blurred the words), and nothing is said within 120 ms of a stop, or its first sound is lost. Recordings are slowed by the player.

@@ -138,6 +138,19 @@ let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m);
     }
     ok(!bad.length, 'pages fill the window at ' + w + (bad.length ? ': not ' + bad.join(', ') : '')); await q.context().close();
   }
+  if (doing('walk')) {   // slow speech, and a day without listening
+    const p = await open(); const slow = await p.evaluate(async () => { window.said.length = 0; Store.S.set.rate = .9; await Speech.say('Mam siostrę i brata.', { slow: true }); const a = window.said.join('|'); window.said.length = 0; await Speech.say('Mam siostrę i brata.'); return [a, window.said.length]; });
+    ok(slow[0] === 'Mam|siostrę|i brata.' && slow[1] === 1, 'Slowly says one word at a time: ' + slow);
+    const at = () => p.evaluate(() => ({ ear: !!document.querySelector('#session .earoff'), part: document.querySelector('#session .shead .lab').textContent, open: !document.querySelector('#session').hidden }));
+    await p.evaluate(() => PolishApp.run(PolishApp.sitScreens(SITUATIONS[1], 'listen'))); ok(await p.evaluate(() => [...document.querySelectorAll('#session .dlg .words')].every(e => getComputedStyle(e).visibility === 'hidden')), 'the text is hidden while it is first heard'); await p.evaluate(() => document.querySelector('#session .x').click());
+    await p.evaluate(() => { const A = PolishApp, w = A.vocab().ENTRIES[0].key, d = 'd:@' + SITUATIONS[0].id + ':0'; Store.setCard(w, 1, 0); Store.setCard(d, 1, 0); A.run([A.dictQ(d, 'Review'), ...A.reviewQ(w), ...A.sitScreens(SITUATIONS[0], 'listen')]); });
+    let x = await at(); ok(x.ear, 'a listening exercise can be left out'); await p.evaluate(() => { window.said.length = 0; document.querySelector('#session .earoff').click(); });
+    x = await at(); ok(x.open && !x.ear && x.part === 'Review', 'the next question that needs no listening follows: ' + JSON.stringify(x)); await walk(p, 'the rest without listening');
+    const day = await p.evaluate(() => { const A = PolishApp, key = 'd:@' + SITUATIONS[0].id + ':0', L = A.build(['review', 'grammar', 'words', 'talk', 'dict', 'write']); return { said: window.said.length, due: Store.due().includes(key), ear: L.filter(s => s.ear).length, talk: L.filter(s => s.part === 'Conversation').length, done: Store.day().parts.dict || 0, listen: SITUATIONS.some(s => (Store.S.sits[s.id] || {}).listen) }; });
+    ok(!day.said && day.due && !day.ear && day.talk && !day.done && !day.listen, 'a day without listening is silent, and what was left out is still due: ' + JSON.stringify(day));
+    await p.evaluate(() => { location.hash = '#/today'; dispatchEvent(new Event('hashchange')); }); await p.locator('.earbtn').click(); ok(await p.evaluate(() => PolishApp.build(['dict', 'talk']).some(s => s.ear)), 'listening can be turned on again');
+    await p.context().close();
+  }
   if (doing('layout')) for (const w of [390, 1366, 2036]) {   // the second row of Today: shown on a computer only, and never a word that is asked today
     const q = await open({ viewport: { width: w, height: 1003 } }); const E = await q.evaluate(() => { const E = PolishApp.vocab().ENTRIES.slice(0, 30), t = Store.today(); E.forEach((e, i) => Store.setCard(e.key, i % 3, i % 2 ? 0 : 3)); dispatchEvent(new Event('hashchange')); return E.filter((e, i) => i % 2).map(e => e.it || e.pl); }); await q.waitForTimeout(80);
     const row = q.locator('#main .card.wide'), n = await row.evaluateAll(l => l.filter(x => x.offsetWidth).length); ok(n === (w < 992 ? 0 : 3), 'second row of Today at ' + w + ': ' + n);
