@@ -5,7 +5,7 @@
    Needs Playwright. The key comes from ELEVENLABS_API_KEY, or from a proxy that adds it. */
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'audio'), DO = process.argv[2] || 'list';
-const VOICES = { s: '', g: '' };   // a woman and a man: ElevenLabs voice ids, to be chosen by the owner before anything is made
+const VOICES = { s: 'Bz1e1clEKwgN71Vx7cxj', g: '4JO8nSrlCNlFYx6PlAhC' };   // Asia, Ryszard
 
 async function lines() {
   const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
@@ -13,7 +13,7 @@ async function lines() {
   const b = await chromium.launch(), p = await b.newPage(); await p.goto('http://localhost:' + srv.address().port + '/'); await p.waitForFunction('window.PolishApp');
   const all = await p.evaluate(() => {
     /* Both forms of "I" sentences: a man's by g, a woman's by s. A line of the learner in a conversation is made in both voices, because the learner may be either. */
-    const out = [], add = (k, raw, v, en) => { const [m, f] = ['m', 'f'].map(g => Speech.plain(Me.t(raw, g)).trim()), put = (t, v, must) => out.push({ k, t, v, must: !!must, id: Speech.id(t), en }); if (m !== f || v === 'both') { put(m, 'g', true); put(f, 's', true); } else put(m, v || '', k === 'talk' || k === 'read'); };
+    const out = [], add = (k, raw, v, en) => { const [m, f] = ['m', 'f'].map(g => Speech.plain(Me.t(raw, g)).trim()), put = (t, v, must) => out.push({ k, t, v, must: !!must, id: Speech.id(t), en }); if (m !== f && (v === 's' || v === 'g')) { put(m, v, true); put(f, v, true); } /* someone else, speaking to the learner */ else if (m !== f || v === 'both') { put(m, 'g', true); put(f, 's', true); } else put(m, v || '', k === 'talk' || k === 'read'); };
     const who = (n, t) => n === 'Ty' ? 'both' : Speech.voiceOf(n, t);
     SITUATIONS.forEach(s => s.lines.forEach(l => add('talk', l[1], who(l[0]))));
     STORIES.forEach(s => s.lines.forEach(l => add('talk', l[1], l[0] ? who(l[0]) : s.v)));
