@@ -19,7 +19,7 @@ A static web app: no build step, no dependencies. The only request to another si
 
 ## Rules
 - Saved progress uses question ids. Rows are numbered (`m0`, `u:0`, phrases, writing, comprehension), so add new rows at the END of a list and never reorder.
-- A new word is met before it is asked (`meet`, `wordScreens` in `js/app.js`): sound, meaning and a sentence, in groups of three or four, then the meanings, then typing. Never test a word that has not been shown. One session never makes a word known: reviews on later days do.
+- A new word is met before it is asked (`meet`, `wordScreens` in `js/app.js`): sound, meaning and a sentence, in groups of three or four, then the meanings, then choosing the word itself. It is typed only in later reviews. Never test a word that has not been shown. One session never makes a word known: reviews on later days do.
 - Card keys: `v:` word, `g:` grammar step, `e:` missed question, `w:` writing sentence, `p:` phrase, `d:` dictation, `c:` comprehension, `q:` quick question.
 - `<a|b>` in Polish text is a man's form, then a woman's. The owner chooses in the app; never assume. With "both", the two take turns by day and either is accepted.
 - No accepted answer may be marked wrong. `Why.sentence` is `sure` only for an error whatever was meant; anything arguable (a genitive, word order, another person) is left to the learner.
@@ -67,3 +67,13 @@ Apple's voices often ignore a slower rate after the first thing said, so `speak`
 
 ## Quick questions
 `#/quick` (from Today and Learn): ten at a time, each on one small fact, with answers to choose from. The letters are in `content/letters.js`; gender, cases and verb endings are made by `js/quick.js` from `content/forms.js`, and only for words that have been met. A key (`q:le:ż`, `q:fo:kawa|f:acc`, listed at the top of `js/quick.js`) must keep its meaning. They have the same waits as other cards but come back only in their own rounds: `dueNow` leaves them out, so that they never add to the daily reviews. A mixed round asks only what has been taught (`quickTaught`). A form is asked about only if it can be one case and one person. The wording of the right answer must not give it away, and letters that sound alike, or a sound that a letter has only in some places, are never wrong choices. Plurals are not asked yet: they are taught in Stage 2, and `KINDS` can take them then.
+
+## Chapters, lessons and the stages before typing
+- `content/chapters.js` (`CHAPTERS`): one chapter for each grammar topic, with a theme and its own word lists. The owner approved the themes and lists (31 December 2026). `newWords` in `js/app.js` teaches first the words that the next grammar step needs, then the rest of the chapter. Every word of the word list is in exactly one chapter; a new word needs a place (the content test checks).
+- `content/lessons.js` (`LESSONS`): each grammar step as a few short pages, one idea on each, followed by one or two questions to choose from; the format is explained at the top of the file. Every step needs one. `js/lesson.js` shows them, in the lesson and as "Step by step" after an answer, and the whole rule stays one press away.
+- How explanations are written (the owner approved this model): begin with a full sentence and its meaning, say why in one step at a time, then show the contrast. Scrivo a Maria: in Italian you write {a}, "to", someone, so Maria is an indirect object, and "to her" is le: Le scrivo. But Vedo Maria, with nothing before the name: La vedo. Never leave a step out, and never let a Polish word be read as English: `Lesson.note` marks the words it can be sure of, and `{z}` marks one by hand.
+- `js/ladder.js`: a phrase or sentence is first a missing word to choose, then its words to put in order, and typed only later. The stage follows the box of its card (`Ladder.stage`), and `Store.grade(key, ok, helped)` does not move an answer up when the words were given ("Give me the words"). Grammar questions are choices the first time, and half are typed only later (`stepQs`).
+- Every question says what it wants, one word or the whole sentence (`want`), and a word not yet met is given with its meaning (`newHere`).
+- Wrong choices come from `Explain.others`. No wrong choice may also be right: every "you" is left out as a choice for another "you", and no genitive is offered.
+- `js/lesson.js` and `js/ladder.js` are the same files in both apps: change both together.
+- The lessons were written by Claude. No native speaker has checked them.

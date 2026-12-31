@@ -1,5 +1,5 @@
 /* Offline copy of the app. Change VERSION with every release, or phones will keep the old files. */
-const VERSION = 'polish-13';
+const VERSION = 'polish-14';
 const FILES = [
   "./",
   "css/theme.css",
@@ -50,6 +50,10 @@ const FILES = [
   "content/stories.js",
   "content/audio.js",
   "js/course.js",
+  "content/chapters.js",
+  "js/lesson.js",
+  "content/lessons.js",
+  "js/ladder.js",
   "content/terms.js",
   "shared/link.js",
   "shared/update.js",

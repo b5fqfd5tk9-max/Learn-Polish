@@ -64,14 +64,18 @@ const Explain = (function () {
       else if (r.c === 'ins' && row.verb === 'by\u0107') why = 'After {by\u0107}, what someone is goes in the [instrumental].';
       else if (r.c === 'acc' && row.verb && !STILL.includes(row.verb)) why = 'It is the object of {' + row.verb + '}.';
       else if (r.c === 'gen' && row.not) why = 'After a verb with {nie} the object goes in the [genitive].';
-      const f = F.word(r.w + '|' + r.g) || F.word(r.w), many = r.n === 'p', part = f.f.slice(many ? 6 : 0, many ? 12 : 6); if (part.length === 6 && part.every(x => x.length)) t = { title: r.w + ', ' + (many ? 'plural' : 'singular'), forms: F.CASES.map((c, k) => [CASE[c], part[k].join(' / '), CASE[c]]), at: F.CASES.indexOf(r.c) };
+      const f = F.word(r.w + '|' + r.g) || F.word(r.w), only = r.g === 'p', none = NOPLURAL.test(r.w), six = k => F.CASES.map((c, i) => (f.f[k + i] || []).join(' / '));
+      t = grid(r.w, only ? [['plural', six(6)]] : none ? [['singular', six(0)]] : [['singular', six(0)], ['plural', six(6)]], r.c, only || r.n === 's' ? 0 : 1); if (t && RARE.includes(r.w)) t.note = 'The plural is rare.';
     } else if (r && row.k === 'a') {
       if (row.noun) why = 'It agrees with {' + row.noun + '}.';
-      if (r.n === 's') t = { title: r.w + ', ' + F.three(r.g) + ' singular', forms: F.CASES.map(c => [CASE[c], F.adj(r.w, r.g, c), CASE[c]]), at: F.CASES.indexOf(r.c) };
+      const men = r.g === 'm1', g = r.g === 'p' ? 'f' : r.g; t = grid(r.w + ', ' + F.three(g) + (men ? ' (a man)' : g === 'm2' ? ' (an animal)' : g === 'm3' ? ' (a thing)' : ''), [['singular', F.CASES.map(c => F.adj(r.w, g, c))], ['plural', F.CASES.map(c => F.adjs(r.w, g, c))]], r.c, r.n === 's' ? 0 : 1);
     } else if (r && row.k === 'v') { if (!r.inf) why = 'The ending shows the person, so the pronoun is often left out.'; t = { title: r.w + (PAIR.includes(r.w) ? ', future' : ', present'), forms: P.map((l, p) => [l, F.verb(r.w, p)]), at: r.inf ? -1 : r.p }; }
     else if (row.by) why = 'After {' + row.by + '}.';
     return { type, here, why, table: t };
   }
+  /* All the cases, one under another, with a column for the singular and one for the plural. at: the row and the column of the form that was clicked. */
+  function grid(title, cols, c, n) { return cols.every(x => x[1].every(Boolean)) ? { title, cols: cols.map(x => x[0]), rows: F.CASES.map((k, i) => [CASE[k], cols.map(x => x[1][i])]), at: [F.CASES.indexOf(c), n] } : null; }
+  const NOPLURAL = /^(Polska|Anglia|Warszawa|Krak\u00f3w|Londyn|Wis\u0142a|Ania|Ewa|Maria|Tomek|Marek|Pawe\u0142|Burek)$/, RARE = ['mleko', 'mas\u0142o', 'mi\u0119so', 'ry\u017c', 'muzyka', 'pogoda'];
   const PAIR = ['kupi\u0107'];   // perfective: its forms are the future
   const STILL = ['by\u0107', 'i\u015b\u0107', 'jecha\u0107', 'mieszka\u0107'];   // no object
   /* The steps of the course whose rule a sentence shows, the most telling first. */
@@ -88,5 +92,19 @@ const Explain = (function () {
     const w = ' ' + tokens(word).map(norm).join(' ') + ' ', me = norm(not || ''), long = b => norm(b[0]) !== me && b[0].split(' ').length > 2; const hit = book.find(b => long(b) && (' ' + tokens(b[0]).map(norm).join(' ') + ' ').includes(w)); if (hit) return hit;
     const L = F.read(w.trim()); return L.length ? book.find(b => long(b) && tokens(b[0]).some(x => F.read(x).some(r => r.w === L[0].w))) || null : null;
   }
-  return { parse, detail, table, rules, example, tokens, mean, data };
+  /* Wrong choices for a missing word (js/ladder.js): another form or two of the same word, then other words in the same form, those that have been met first.
+     The genitive is never offered: after some verbs it would be right as well. */
+  const YOU = [1, 2, 4, 5];   // each of these can be "you", so none is a wrong choice for another
+  function others(row, met) {
+    const r = row.r; if (!r || r.inf || (r.k !== 'v' && r.g === 'p')) return [];
+    const code = { n: /^(m|f|n)/, v: /^v/, a: /^a/ }[row.k], share = w => mean(w).split(/[,;] */).some(m => row.en.split(/[,;] */).includes(m));
+    const pool = QE.shuffle(VOCAB.ENTRIES.filter(e => code.test(e.code) && !/ (?!si\u0119)/.test(e.pl) && e.pl !== row.lem && !share(e.pl) && !DET[row.lem])).sort((a, b) => !!met(b) - !!met(a)), out = [], add = f => { try { const x = f(); if (x && QE.norm(x) !== QE.norm(row.it) && !out.includes(x)) out.push(x); } catch (e) { /* no such form */ } };
+    const own = []; QE.shuffle(r.k === 'v' ? (YOU.includes(r.p) ? [0, 3] : [0, 1, 2, 3, 4, 5].filter(p => p !== r.p)) : ['nom', 'acc', 'ins'].filter(c => c !== r.c)).forEach(x => add(() => r.k === 'v' ? F.verb(r.w, x) : r.k === 'n' ? F.noun(r.w, x, r.n) : r.n === 'p' ? F.adjs(r.w, r.g, x) : F.adj(r.w, r.g, x)));
+    own.push(...out.splice(0, DET[row.lem] ? 3 : 1)); out.length = 0;
+    for (const e of pool) { if (out.length > 5) break; const g = r.k === 'n' && F.gender ? F.gender(e.pl) : ''; if (r.k === 'n' && (g === 'p' || NOPLURAL.test(e.pl) || F.three(g) !== F.three(r.g))) continue; add(() => r.k === 'v' ? F.verb(e.pl, r.p) : r.k === 'n' ? F.noun(e.pl, r.c, r.n) : r.n === 'p' ? F.adjs(e.pl, r.g, r.c) : F.adj(e.pl, r.g, r.c)); }
+    return own.concat(out).map(x => x.replace(/ si\u0119$/, ''));
+  }
+  /* Is this a word of the language? For js/lesson.js. */
+  const knows = w => F.read(w).length > 0 || !!(parse(w)[0] || {}).k;
+  return { parse, detail, table, rules, example, tokens, mean, data, knows, others };
 })();
