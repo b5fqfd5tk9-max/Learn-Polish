@@ -26,11 +26,12 @@ const Forms = (function () {
     const f = word(w + '|a').f, at = g === 'f' ? { nom: 1, gen: 6, dat: 6, acc: 7, ins: 8, loc: 6 }[c] : c === 'nom' ? (g === 'n' ? 2 : 0) : c === 'acc' ? (g === 'n' ? 2 : g === 'm3' ? 0 : 3) : { gen: 3, dat: 4, ins: 5, loc: 5 }[c];
     return f[at][0];
   }
+  function adjs(w, g, c) { const f = word(w + '|a').f, men = g === 'm1'; return f[c === 'nom' ? (men ? 9 : 10) : c === 'acc' ? (men ? 11 : 10) : { gen: 11, dat: 12, ins: 13, loc: 11 }[c]][0]; }   // plural
   const gender = w => word(w).code, three = g => g[0] === 'm' ? 'masculine' : g === 'f' ? 'feminine' : g === 'n' ? 'neuter' : 'plural';
   /* "nowa książka" in a case: phrase('nowy', 'książka', 'acc'). */
   const phrase = (a, w, c) => (a ? adj(a, gender(w), c) + ' ' : '') + noun(w, c);
   const verb = (v, p) => { const r = v.endsWith(' się'); return word(v).f[p][0] + (r ? ' się' : ''); };
-  return { data, word, read, noun, adj, gender, three, phrase, verb, CASES };
+  return { data, word, read, noun, adj, adjs, gender, three, phrase, verb, CASES };
 })();
 /* Polish sometimes shows whether a man or a woman is speaking or spoken to. In the content <a|b> gives both: a man's form, then a woman's.
    The setting says which to practise. Until it is chosen, or with "both", the two take turns, a day each, and either is accepted. */
