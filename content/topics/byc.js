@@ -4,7 +4,7 @@ TOPICS.byc = {
   desc: 'The verb <i lang="pl">być</i> (to be), the pronouns, questions and negatives, and the polite <i lang="pl">pan</i> and <i lang="pl">pani</i>.',
   latin: pl('<strong>Latin comparison.</strong> *Jest* and *są* are cousins of *est* and *sunt*, and as in Latin the ending already shows the person, so the pronoun is usually left out: *jestem* is *sum*. *Czy* works like *-ne* or *num*: it turns a statement into a question without changing the order. And like Latin, Polish has no articles: *dom* is "a house" or "the house".'),
   sections: [
-    { h: 'Być, to be', html: nt(['Person', 'Form', 'Meaning'], [['*ja*', '*jestem*', 'I am'], ['*ty*', '*jesteś*', 'you are (one person, informal)'], ['*on, ona, ono*', '*jest*', 'he, she, it is'], ['*my*', '*jesteśmy*', 'we are'], ['*wy*', '*jesteście*', 'you are (several people, informal)'], ['*oni, one*', '*są*', 'they are']]) + pl(`<ul>
+    { h: 'Być, to be', html: nt(['Person', 'Form', 'Meaning'], [['*ja*', '*jestem*', 'I am'], ['*ty*', '*jesteś*', 'you are (singular, informal)'], ['*on, ona, ono*', '*jest*', 'he, she, it is'], ['*my*', '*jesteśmy*', 'we are'], ['*wy*', '*jesteście*', 'you are (plural, informal)'], ['*oni, one*', '*są*', 'they are']]) + pl(`<ul>
 <li>The ending shows the person, so *ja, ty, my, wy* are normally left out: *Jestem w domu* (I am at home). Use them for contrast: *Ja jestem z Anglii, a on jest z Polski*.</li>
 <li>*Oni* is "they" for any group with a man in it. *One* is "they" for all other groups: women, children, animals, things.</li>
 <li>Adjectives after *być* agree with the person: a man says *jestem zmęczony* (I am tired), a woman *jestem zmęczona*.</li></ul>`) },
@@ -56,7 +56,7 @@ TOPICS.byc = {
     ['pa', 'c', 'Cześć! Gdzie ___?', '(ty, być)', 'Hi! Where are you?', 'jesteś', 'jest|są|jestem', 'Cześć shows that the two are friends, so ty and jesteś.'],
     ['pa', 'c', 'Dzień dobry! Czy pani ___ z Warszawy?', '(być)', 'Good morning! Are you from Warsaw?', 'jest', 'jesteś|są|jestem', 'Pani takes the verb of "she": jest.'],
   ],
-  more: () => ['ja', 'ty', 'on / ona', 'my', 'wy', 'oni / one'].map((w, p) => ({ id: 'v:być:' + p, type: 'mk', lvl: 'c', grp: 'pr', prompt: w + ' + być', gloss: ['I am', 'you are (one person)', 'he is, she is', 'we are', 'you are (several people)', 'they are'][p], answers: [Forms.verb('być', p)], wrong: [0, 1, 2, 3, 4, 5].filter(x => x !== p).map(x => Forms.verb('być', x)), explain: 'Jestem, jesteś, jest, jesteśmy, jesteście, są.', say: Forms.verb('być', p) })),
+  more: () => ['ja', 'ty', 'on / ona', 'my', 'wy', 'oni / one'].map((w, p) => ({ id: 'v:być:' + p, type: 'mk', lvl: 'c', grp: 'pr', prompt: w + ' + być', gloss: ['I am', 'you are (singular)', 'he is, she is', 'we are', 'you are (plural)', 'they are'][p], answers: [Forms.verb('być', p)], wrong: [0, 1, 2, 3, 4, 5].filter(x => x !== p).map(x => Forms.verb('być', x)), explain: 'Jestem, jesteś, jest, jesteśmy, jesteście, są.', say: Forms.verb('być', p) })),
   tables: () => [{ id: 'by', label: 'Być', rows: [{ label: 'być, to be', cells: ['ja', 'ty', 'on, ona, ono', 'my', 'wy', 'oni, one'].map((l, p) => ({ id: 't:by:' + p, label: l, value: Forms.verb('być', p) })) }] }],
   models: [
     ['{Jestem} z Anglii.', 'I am from England.', 'Jestem already says "I", so ja is not needed.'],

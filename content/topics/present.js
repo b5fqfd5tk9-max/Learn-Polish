@@ -9,13 +9,13 @@
     desc: 'The three patterns of the present, from <i lang="pl">czytam</i> and <i lang="pl">mówię</i> to <i lang="pl">piszę</i>, and the most useful irregular verbs.',
     latin: pl('<strong>Latin comparison.</strong> The endings show the person, as in Latin, and several are related: *-m* (*czytam*, like *sum*), *-my* (*czytamy*, like *-mus*), *-cie* (*czytacie*, like *-tis*). And as in Latin, one present does the work of three English ones: *czytam*, like *lego*, is "I read", "I am reading" and "I do read".'),
     sections: [
-      { h: 'One present, three patterns', html: pl(`<p>Polish has one present tense: *czytam* is "I read" and "I am reading". The ending shows the person, so the pronoun is usually left out. There are three patterns, named after their "I" and "you" forms:</p>`) + nt(['', 'czytać', 'mówić', 'pisać'], WHO.map((w, p) => ['*' + w.replace(' / ', ', ') + '*', '*' + six('czytać')[p] + '*', '*' + six('mówić')[p] + '*', '*' + six('pisać')[p] + '*'])) + pl(`<p>Some things are the same in every pattern: "you" ends in *-sz*, "we" in *-my*, "you" (plural) in *-cie*, and "they" in *-ą*. *Pan* and *pani* take the form of "he" and "she", *państwo* that of "they".</p>`) },
+      { h: 'One present, three patterns', html: pl(`<p>Polish has one present tense: *czytam* is "I read" and "I am reading". The ending shows the person, so the pronoun is usually left out. There are three patterns, named after the first and second persons singular:</p>`) + nt(['', 'czytać', 'mówić', 'pisać'], WHO.map((w, p) => ['*' + w.replace(' / ', ', ') + '*', '*' + six('czytać')[p] + '*', '*' + six('mówić')[p] + '*', '*' + six('pisać')[p] + '*'])) + pl(`<p>Some things are the same in every pattern: "you" ends in *-sz*, "we" in *-my*, "you" (plural) in *-cie*, and "they" in *-ą*. *Pan* and *pani* take the third person singular, the form of "he" and "she", *państwo* that of "they".</p>`) },
       { h: 'Czytam, czytasz', html: pl(`<p>Most verbs in *-ać* take away *-ć* and add *-m, -sz, nothing, -my, -cie, -ją*: *mieszkać, znać, grać, oglądać, czekać, kochać, pytać*. *Mieć* (to have) follows them: *mam, masz, ma, mamy, macie, mają*.</p><p>A few verbs do the same with *e*: *rozumieć* (to understand) has *rozumiem, rozumiesz, rozumie, rozumiemy, rozumiecie, rozumieją*, and so has *umieć* (to know how to).</p>`) },
-      { h: 'Mówię, mówisz', html: pl(`<p>Most verbs in *-ić* and *-yć* have *-ę* for "I" and *i* or *y* in the other forms: *mówię, mówisz, mówi, mówimy, mówicie, mówią*.</p><ul>
+      { h: 'Mówię, mówisz', html: pl(`<p>Most verbs in *-ić* and *-yć* have *-ę* in the first person singular and *i* or *y* in the other persons: *mówię, mówisz, mówi, mówimy, mówicie, mówią*.</p><ul>
 <li>After *cz, sz, ż, rz* the vowel is *y*: *uczę się, uczysz się*.</li>
 <li>The consonant can change in "I" and "they": *widzieć* (to see) has *widzę, widzisz, widzą*; *płacić* (to pay) *płacę, płacisz, płacą*; *musieć* (to have to) *muszę, musisz, muszą*; *myśleć* (to think) *myślę, myślisz, myślą*; *spać* (to sleep) *śpię, śpisz, śpią*.</li>
 <li>*Się* belongs to the verb and never changes: *uczę się, uczysz się* (I learn, you learn). It does not have to follow the verb directly: *Dużo się uczę*.</li></ul>`) },
-      { h: 'Piszę, piszesz', html: pl(`<p>These verbs have *-ę* for "I" and *e* in the other forms. The stem often differs from the infinitive, so learn the first two forms together:</p><ul>
+      { h: 'Piszę, piszesz', html: pl(`<p>These verbs have *-ę* in the first person singular and *e* in the other persons. The stem often differs from the infinitive, so learn the first two forms together:</p><ul>
 <li>*pisać*: *piszę, piszesz, pisze, piszemy, piszecie, piszą*.</li>
 <li>*pić* (to drink) and *żyć* (to live) put in a *j*: *piję, pijesz; żyję, żyjesz*.</li>
 <li>All verbs in *-ować* change *-owa-* to *-uj-*: *pracować* gives *pracuję, pracujesz, pracuje*. This is the pattern of nearly every new verb in the language.</li></ul>`) },
@@ -26,13 +26,13 @@
     ],
     groups: { am: 'Czytam, czytasz', is: 'Mówię, mówisz', es: 'Piszę, piszesz', ir: 'Irregular verbs' },
     lines: [
-      ['am', 'c', '___ książkę.', '(ja, czytać)', 'I am reading a book.', 'czytam', 'czytasz|czyta|czytać', 'Verbs in -ać: -m for "I".'],
+      ['am', 'c', '___ książkę.', '(ja, czytać)', 'I am reading a book.', 'czytam', 'czytasz|czyta|czytać', 'Verbs in -ać: -m in the first person singular.'],
       ['am', 'c', 'Gdzie ___?', '(ty, mieszkać)', 'Where do you live?', 'mieszkasz', 'mieszkam|mieszka|mieszkacie', '"You" ends in -sz.'],
       ['am', 'c', 'Ania ___ brata i siostrę.', '(mieć)', 'Ania has a brother and a sister.', 'ma', 'mam|mają|masz', 'Mieć goes like czytać: on, ona ma.'],
       ['am', 'c', 'Nie ___.', '(ja, rozumieć)', 'I do not understand.', 'rozumiem', 'rozumiesz|rozumie|rozumieję', 'Rozumieć keeps e and adds -m.'],
       ['am', 'c', 'Dzieci ___ film.', '(oglądać)', 'The children are watching a film.', 'oglądają', 'ogląda|oglądamy|oglądacie', 'Dzieci is plural: "they" ends in -ją.'],
-      ['am', 'c', 'Czy ___ Tomka?', '(wy, znać)', 'Do you know Tomek? (to several friends)', 'znacie', 'znasz|znają|znamy', '"You" (plural) ends in -cie.'],
-      ['is', 'c', '___ po polsku.', '(ja, mówić)', 'I speak Polish.', 'mówię', 'mówisz|mówi|mówią', 'Verbs in -ić: -ię for "I".'],
+      ['am', 'c', 'Czy ___ Tomka?', '(wy, znać)', 'Do you know Tomek? (to several friends)', 'znacie', 'znasz|znają|znamy', 'The second person plural ends in -cie.'],
+      ['is', 'c', '___ po polsku.', '(ja, mówić)', 'I speak Polish.', 'mówię', 'mówisz|mówi|mówią', 'Verbs in -ić: -ię in the first person singular.'],
       ['is', 'c', 'Co ___ dzisiaj?', '(ty, robić)', 'What are you doing today?', 'robisz', 'robię|robi|robicie', '"You" ends in -isz.'],
       ['is', 'c', 'Tomek ___ kawę.', '(lubić)', 'Tomek likes coffee.', 'lubi', 'lubię|lubisz|lubią', '"He" and "she" end in -i.'],
       ['is', 'c', '___ się razem.', '(my, uczyć się)', 'We learn together.', 'uczymy', 'uczycie|uczą|uczę', 'After cz the vowel is y: uczymy się.'],
@@ -55,7 +55,7 @@
     tables: () => Object.keys(V).map(g => ({ id: g, label: { am: 'Czytam', is: 'Mówię', es: 'Piszę', ir: 'Irregular' }[g], rows: V[g].map(x => { const v = clean(x); return { label: v + ', to ' + EN[v], cells: WHO.map((w, p) => ({ id: 't:' + v + ':' + p, label: w, value: F.verb(v, p) })) }; }) })),
     models: [
       ['{Czytam} polską książkę.', 'I am reading a Polish book.', 'One present for "I read" and "I am reading".'],
-      ['Gdzie {pani mieszka}?', 'Where do you live? (formal, to a woman)', 'Pani takes the form of "she".'],
+      ['Gdzie {pani mieszka}?', 'Where do you live? (formal, to a woman)', 'Pani takes the third person singular.'],
       ['{Mówię} trochę po polsku.', 'I speak a little Polish.', 'Po polsku is "in Polish". Verbs of speaking take it, not the name of the language.'],
       ['{Uczymy się} razem.', 'We learn together.', 'Się belongs to the verb and never changes.'],
       ['Czy {pracujesz} dzisiaj?', 'Are you working today?', 'Pracować, pracuję: -owa- becomes -uj-.'],
