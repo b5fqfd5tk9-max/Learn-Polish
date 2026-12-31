@@ -4,7 +4,7 @@
    q:ca:kawa|f:ins  which case a form is        q:fo:kawa|f:acc  the form for a case        q:pe:czytać:0  which person a form is        q:vf:czytać:0  the form for a person */
 const Quick = (function () {
   const F = Forms, CASE = { nom: 'nominative', gen: 'genitive', acc: 'accusative', ins: 'instrumental' }, uniq = l => [...new Set(l)], up = w => w[0].toUpperCase() + w.slice(1);
-  const WHO = ['I', 'you (one friend)', 'he or she', 'we', 'you (several friends)', 'they'], isMan = g => g === 'm1' || g === 'm2';
+  const WHO = ['I', 'you (singular)', 'he or she', 'we', 'you (plural)', 'they'], isMan = g => g === 'm1' || g === 'm2';
   /* The kinds of question, with the step that teaches each. */
   const KINDS = [
     { id: 'letters', t: 'Letters and sounds', d: 'Which sound a letter has, and which letter a sound has', step: 'sounds.a' },
@@ -44,7 +44,7 @@ const Quick = (function () {
     if (isMan(g)) return is + 'For men and animals it ends in -a, the same as the genitive.';
     return is + (g === 'f' ? 'A feminine noun that ends in a consonant does not change.' : g === 'n' ? 'Neuter nouns do not change.' : 'For masculine things it is the same as the nominative.');
   }
-  const PERSON = ['"I" ends in -m or -\u0119.', '"You" (one friend) ends in -sz.', '"He" or "she" has none of the endings of the other persons.', '"We" ends in -my.', '"You" (several friends) ends in -cie.', '"They" ends in -\u0105.'];
+  const PERSON = ['the first person singular ends in -m or -\u0119.', 'the second person singular ends in -sz.', 'the third person singular has none of the endings of the other persons.', 'the first person plural ends in -my.', 'the second person plural ends in -cie.', 'the third person plural ends in -\u0105.'];
   const whyPerson = (v, p) => v === 'by\u0107' ? 'By\u0107 is irregular: jestem, jeste\u015b, jest, jeste\u015bmy, jeste\u015bcie, s\u0105.' : F.verb(v, p) + ': ' + PERSON[p];
 
   const pick = (l, n) => QE.shuffle(l).slice(0, n), en = (w, code) => { const e = VOCAB.ENTRIES.find(x => x.pl === w && x.code === code); return e ? e.en.join(', ') : ''; };

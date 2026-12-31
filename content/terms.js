@@ -42,13 +42,13 @@ const TERMS = (function () {
       note: 'Learn each noun with "this". Gender matters because it decides the case endings, and adjectives agree with it.', latin: 'Polish has kept the three genders of Latin.', step: 'gender.a', has: r => r.k === 'n' },
     plural: { name: 'Plural', local: 'liczba mnoga', job: 'More than one. Polish has two kinds of plural: one for groups of people with a man among them, and one for everything else.',
       uses: [['A group with a man in it: ci', 'ci studenci', 'these students'], ['Everything else: te', 'te książki', 'these books']],
-      rows: () => [['', 'One', 'Several']].concat([['a man', 'student'], ['a masculine thing', 'tramwaj'], ['feminine', 'kawa'], ['neuter', 'okno']].map(([a, w]) => [a, F(w, 0), F(w, 6)])),
+      rows: () => [['', 'Singular', 'Plural']].concat([['a man', 'student'], ['a masculine thing', 'tramwaj'], ['feminine', 'kawa'], ['neuter', 'okno']].map(([a, w]) => [a, F(w, 0), F(w, 6)])),
       note: 'These are nominative forms; the other cases have plural endings of their own.', latin: 'Neuter nouns take -a in the plural, as in Latin: okno, okna beside verbum, verba.', later: 'It comes in Stage 2.', has: r => !!(r.r && r.r.n === 'p') },
 
     present: { name: 'Present tense', also: ['present', 'verb'], local: 'czas teraźniejszy', job: 'Polish has one present tense: piję is both "I drink" and "I am drinking".',
       uses: [['What someone does', 'Ania pracuje w szkole.', 'Ania works in a school.'], ['What someone is doing now', 'Ania pije kawę.', 'Ania is drinking coffee.'], ['The ending shows the person', 'Rano czytam.', 'In the morning I read.']],
       rows: () => [['Person', 'czytać', 'pracować']].concat(WHO.map((w, p) => [w, Forms.verb('czytać', p), Forms.verb('pracować', p)])),
-      note: 'In every pattern "you" ends in -sz, "we" in -my, "you" (several people) in -cie and "they" in -ą. Być is different: jestem, jesteś, jest, jesteśmy, jesteście, są.', latin: 'The endings show the person, as in Latin, and several are related: -my beside -mus, -cie beside -tis.', step: 'present.a', has: r => r.k === 'v' && !r.r.inf },
+      note: 'In every pattern the second person singular ends in -sz, the first person plural in -my, the second person plural in -cie and the third person plural in -ą. Być is different: jestem, jesteś, jest, jesteśmy, jesteście, są.', latin: 'The endings show the person, as in Latin, and several are related: -my beside -mus, -cie beside -tis.', step: 'present.a', has: r => r.k === 'v' && !r.r.inf },
     infinitive: { name: 'Infinitive', local: 'bezokolicznik', job: 'The dictionary form of a verb: "to read", "to go". It does not show a person.',
       uses: [['After chcieć, "to want"', 'Chcę kupić książkę.', 'I want to buy a book.'], ['After musieć, "to have to"', 'Muszę pracować.', 'I have to work.'], ['After lubić, "to like"', 'Lubię czytać.', 'I like reading.']],
       rows: () => [['', 'Infinitive', 'I'], ...[['to read', 'czytać'], ['to speak', 'mówić'], ['to write', 'pisać'], ['to be able', 'móc']].map(([e, v]) => [e, v, Forms.verb(v, 0)])],
@@ -68,9 +68,9 @@ const TERMS = (function () {
       note: 'Where there are two forms in the accusative, the first follows a verb and the second a preposition.', latin: 'As in Latin, the ending of the verb already shows the person, so a pronoun as subject adds stress.', step: 'acc.c', has: r => r.gr.includes('[pronoun]') || /of \{(ja|ty|on|ona|ono|my|wy|oni|one)\}/.test(r.gr) },
     possessive: { name: 'Possessives', also: ['possessive'], local: 'zaimki dzierżawcze', job: 'My, your, his, her, our, their: words that say whose something is.',
       uses: [['They agree with the thing owned', 'To jest moja siostra.', 'This is my sister.'], ['Jego, jej and ich never change', 'Jego siostra jest lekarką.', 'His sister is a doctor.']],
-      rows: () => [['', 'With a masculine noun', 'With a feminine noun'], ['my', 'mój', 'moja'], ['your (one friend)', 'twój', 'twoja'], ['his', 'jego', 'jego'], ['her', 'jej', 'jej'], ['our', 'nasz', 'nasza'], ['your (several friends)', 'wasz', 'wasza'], ['their', 'ich', 'ich']],
+      rows: () => [['', 'With a masculine noun', 'With a feminine noun'], ['my', 'mój', 'moja'], ['your (singular)', 'twój', 'twoja'], ['his', 'jego', 'jego'], ['her', 'jej', 'jej'], ['our', 'nasz', 'nasza'], ['your (plural)', 'wasz', 'wasza'], ['their', 'ich', 'ich']],
       note: 'A man and a woman both say moja siostra: the form depends on siostra, not on the speaker.', latin: 'Mój and twój behave like meus and tuus; jego and jej are fixed genitives, like eius.', step: 'gender.c', has: r => /^(mój|twój|nasz|wasz|swój)$/.test(r.lem || '') || r.gr.includes('[possessive]') },
-    preposition: { name: 'Preposition', local: 'przyimek', job: 'A small word before a noun: in, with, to, from. Each one decides the case of the noun after it.',
+    preposition: { name: 'Preposition', local: 'przyimek', job: 'A word that stands before a noun or pronoun: in, with, to, from. Each one decides the case of the noun after it.',
       uses: [['With the instrumental', 'z siostrą', 'with my sister'], ['With the genitive', 'z Londynu', 'from London'], ['With the accusative', 'Czekam na autobus.', 'I am waiting for the bus.'], ['With the locative', 'w domu', 'at home']],
       rows: () => [['Meaning and case', 'Preposition', 'Example'], ['with, instrumental', 'z', 'z mlekiem'], ['in front of, instrumental', 'przed', 'przed domem'], ['from, genitive', 'z', 'z Londynu'], ['to, genitive', 'do', 'do parku'], ['through, accusative', 'przez', 'przez park'], ['in, at, locative', 'w', 'w domu']],
       note: 'Some prepositions take two cases with two meanings: z siostrą is "with my sister", z Londynu "from London". Z and w become ze and we before some groups of consonants.', latin: 'In Latin too a preposition decides the case, and in changes its meaning with it: in urbem, in urbe.', step: 'ins.b', has: r => r.k === 'p' },
@@ -87,5 +87,5 @@ const TERM_GROUPS = [
   ['Cases', ['nom', 'gen', 'dat', 'acc', 'ins', 'loc', 'voc']],
   ['Nouns and adjectives', ['noun', 'gender', 'plural', 'adj']],
   ['Verbs', ['present', 'infinitive', 'reflexive', 'aspect']],
-  ['Small words', ['pronoun', 'possessive', 'preposition', 'adverb', 'conjunction']]
+  ['Pronouns, prepositions and other words', ['pronoun', 'possessive', 'preposition', 'adverb', 'conjunction']]
 ];

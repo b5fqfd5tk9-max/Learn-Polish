@@ -87,8 +87,8 @@ const Why = (function () {
   }
   function show(s) {
     if (!s) return ''; const p = QE.h('p', { class: 'why-note' });
-    s.split(/(\{[^}]*\}|\[[^\]]*\])/).forEach(x => { if (x) p.append(/^[{[]/.test(x) ? QE.h('b', { class: 'term', lang: x[0] === '{' ? 'pl' : null, text: x.slice(1, -1) }) : x); });
-    return p;
+    Lesson.proper(s).split(/(\{[^}]*\}|\[[^\]]*\])/).forEach(x => { if (x) p.append(/^[{[]/.test(x) ? QE.h(x[0] === '{' ? 'i' : 'b', { class: x[0] === '{' ? 'fw' : 'term', lang: x[0] === '{' ? 'pl' : null, text: x.slice(1, -1) }) : x); });
+    return Lesson.tint(p);
   }
   return { note, sentence, show, words, little, CASE, NUM, P };
 })();

@@ -2,7 +2,7 @@
    Where a form could be several cases, the words around it decide: a preposition, the verb, or the adjective and noun beside it. Notes use the two marks of js/why.js. */
 const Explain = (function () {
   const norm = QE.norm, F = Forms, { CASE, NUM, P } = { CASE: { nom: 'nominative', gen: 'genitive', dat: 'dative', acc: 'accusative', ins: 'instrumental', loc: 'locative' }, NUM: { s: 'singular', p: 'plural' }, P: ['ja', 'ty', 'on / ona', 'my', 'wy', 'oni / one'] };
-  const DET = { ten: 'this, that', 'm\u00f3j': 'my', 'tw\u00f3j': 'your (one friend)', nasz: 'our', wasz: 'your (several friends)', jaki: 'which, what kind of', 'kt\u00f3ry': 'which' };
+  const DET = { ten: 'this, that', 'm\u00f3j': 'my', 'tw\u00f3j': 'your (singular)', nasz: 'our', wasz: 'your (plural)', jaki: 'which, what kind of', 'kt\u00f3ry': 'which' };
   let D = null;
   function data() {
     if (D) return D; const en = Object.assign({}, DET), small = new Map(), phrases = new Map(), kind = new Map();
